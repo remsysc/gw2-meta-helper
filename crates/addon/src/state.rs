@@ -3,8 +3,8 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use gw2_meta_helper_core::catalog::{built_in_catalog, validate_custom_event};
 use gw2_meta_helper_core::model::{
-    AlertAction, AlertSeverity, EventCategory, EventDefinition, EventSchedule, PersistedState,
-    RepeatMode, WatchEntry,
+    AlertAction, AlertSeverity, EventCategory, EventDefinition, EventKind, EventSchedule,
+    PersistedState, RepeatMode, WatchEntry,
 };
 use gw2_meta_helper_core::storage::{load_state, save_state};
 use gw2_meta_helper_core::tracker::{tick, RuntimeAlertState};
@@ -12,8 +12,38 @@ use gw2_meta_helper_core::tracker::{tick, RuntimeAlertState};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TrackerTab {
     Upcoming,
+    Timeline,
     All,
     Done,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KindFilter {
+    All,
+    WorldBosses,
+    MetaEvents,
+}
+
+impl KindFilter {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::All => "All Types",
+            Self::WorldBosses => "World Bosses",
+            Self::MetaEvents => "Meta Events",
+        }
+    }
+
+    pub fn matches(self, kind: EventKind) -> bool {
+        match self {
+            Self::All => true,
+            Self::WorldBosses => kind == EventKind::WorldBoss,
+            Self::MetaEvents => kind == EventKind::MetaEvent,
+        }
+    }
+
+    pub fn all() -> &'static [Self] {
+        &[Self::All, Self::WorldBosses, Self::MetaEvents]
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -26,6 +56,7 @@ pub enum CustomScheduleKind {
 pub struct CustomEventDraft {
     pub name: String,
     pub zone: String,
+    pub kind: EventKind,
     pub map_id: i32,
     pub waypoint_code: String,
     pub schedule_kind: CustomScheduleKind,
@@ -45,6 +76,7 @@ impl Default for CustomEventDraft {
         Self {
             name: String::new(),
             zone: String::new(),
+            kind: EventKind::MetaEvent,
             map_id: 0,
             waypoint_code: String::new(),
             schedule_kind: CustomScheduleKind::Cycle,
@@ -84,6 +116,10 @@ pub struct AddonState {
     pub window_open: bool,
     pub add_modal_open: bool,
     pub active_tab: TrackerTab,
+    pub kind_filter: KindFilter,
+    pub timeline_offset_minutes: i32,
+    pub timeline_watched_only: bool,
+    pub timeline_search: String,
     pub catalog_search: String,
     pub catalog_category_filter: Option<EventCategory>,
     pub catalog_default_repeat: RepeatMode,
@@ -112,6 +148,10 @@ impl AddonState {
             window_open: false,
             add_modal_open: false,
             active_tab: TrackerTab::Upcoming,
+            kind_filter: KindFilter::All,
+            timeline_offset_minutes: 0,
+            timeline_watched_only: false,
+            timeline_search: String::new(),
             catalog_search: String::new(),
             catalog_category_filter: None,
             catalog_default_repeat: RepeatMode::Daily,
@@ -331,7 +371,9 @@ impl AddonState {
             id: id.clone(),
             name: draft.name.trim().to_string(),
             zone: draft.zone.trim().to_string(),
+            bar_name: draft.zone.trim().to_string(),
             category: EventCategory::Custom,
+            kind: draft.kind,
             map_id: draft.map_id.max(0) as u32,
             waypoint_code: draft.waypoint_code.trim().to_string(),
             schedule,

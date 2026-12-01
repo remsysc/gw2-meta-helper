@@ -5,6 +5,8 @@ A Raidcore Nexus addon for Guild Wars 2 that tracks meta events and world bosses
 ## Features
 
 - Built-in catalog of 78 events synced from the Guild Wars 2 Wiki [Event timers](https://wiki.guildwars2.com/wiki/Event_timers) schedule across Core Tyria, Living World Seasons 2 to 4, Heart of Thorns, Path of Fire, The Icebrood Saga, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and Public Instances.
+- Filter controls for **All Types**, **World Bosses**, and **Meta Events** across the watchlist, Timeline view, and Catalog browser.
+- Horizontal GW2 Wiki-style **Timeline** tab displaying grouped event and world boss bars in UTC order with a live `NOW` line, `-2h` and `+2h` shifting, left-click watch toggle, and right-click waypoint copy.
 - Custom event form supporting repeating UTC cycles, fixed UTC start times, and a **Use Current Map** button populated from MumbleLink.
 - Floating 5-minute warning and 1-minute urgent alert banners with **Copy WP**, **Mark Done**, and **Dismiss** controls that auto-dismiss as soon as you arrive on the event map.
 - Automatic waypoint clipboard copy when an alert fires (via Win32 clipboard and ImGui), with a global toggle in Nexus options.

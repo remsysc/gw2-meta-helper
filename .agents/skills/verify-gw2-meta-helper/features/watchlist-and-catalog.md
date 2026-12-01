@@ -4,7 +4,7 @@ Watchlist and catalog lets a user search built-in Guild Wars 2 world bosses and 
 
 ## Sub-features
 
-- `catalog-search` filters built-in events by name, zone, or category.
+- `catalog-search` filters built-in events by name, zone, category, or kind (`world_boss` / `meta_event`).
 - `watchlist-add` adds an event with `always`, `daily`, or `weekly` repeat mode and default `[5, 1]` minute reminders.
 - `watchlist-status` displays upcoming countdowns, UTC start times, and live status.
 - `watchlist-remove` removes a watched event without affecting other entries.

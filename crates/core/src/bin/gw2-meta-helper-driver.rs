@@ -8,7 +8,7 @@ use gw2_meta_helper_core::catalog::{
     validate_custom_event,
 };
 use gw2_meta_helper_core::model::{
-    EventCategory, EventDefinition, EventSchedule, RepeatMode, WatchEntry,
+    EventCategory, EventDefinition, EventKind, EventSchedule, RepeatMode, WatchEntry,
 };
 use gw2_meta_helper_core::schedule::{event_timing, is_completed_for_current_window};
 use gw2_meta_helper_core::storage::{load_state, save_state};
@@ -92,6 +92,14 @@ fn parse_category(raw: &str) -> Result<EventCategory, String> {
     }
 }
 
+fn parse_kind(raw: &str) -> Result<EventKind, String> {
+    match raw {
+        "world_boss" => Ok(EventKind::WorldBoss),
+        "meta_event" => Ok(EventKind::MetaEvent),
+        other => Err(format!("Invalid --kind '{other}', expected world_boss|meta_event")),
+    }
+}
+
 fn parse_u32_flag(args: &[String], name: &str) -> Result<Option<u32>, String> {
     take_flag(args, name)?
         .map(|s| s.parse::<u32>().map_err(|_| format!("Invalid integer for {name}: {s}")))
@@ -129,11 +137,13 @@ fn cmd_catalog(args: &[String]) -> Result<(), String> {
     let category = take_flag(args, "--category")?
         .map(|s| parse_category(&s))
         .transpose()?;
+    let kind = take_flag(args, "--kind")?.map(|s| parse_kind(&s)).transpose()?;
 
     let catalog = built_in_catalog();
     let filtered: Vec<_> = catalog
         .into_iter()
         .filter(|ev| category.is_none_or(|cat| ev.category == cat))
+        .filter(|ev| kind.is_none_or(|k| ev.kind == k))
         .filter(|ev| {
             search.as_ref().is_none_or(|q| {
                 ev.name.to_lowercase().contains(q)
@@ -240,8 +250,10 @@ fn cmd_add_custom(args: &[String]) -> Result<(), String> {
     let event = EventDefinition {
         id: id.clone(),
         name,
-        zone,
+        zone: zone.clone(),
+        bar_name: zone,
         category: EventCategory::Custom,
+        kind: EventKind::MetaEvent,
         map_id,
         waypoint_code,
         schedule,
@@ -355,6 +367,7 @@ fn cmd_status(args: &[String]) -> Result<(), String> {
                 "event_id": event.id,
                 "name": event.name,
                 "zone": event.zone,
+                "kind": event.kind,
                 "map_id": event.map_id,
                 "waypoint_code": event.waypoint_code,
                 "repeat_mode": entry.repeat_mode,

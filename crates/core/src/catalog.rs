@@ -183,7 +183,9 @@ mod tests {
             id: "custom_my_meta".to_string(),
             name: "My Meta".to_string(),
             zone: "Wizard's Tower".to_string(),
+            bar_name: "Wizard's Tower".to_string(),
             category: EventCategory::Custom,
+            kind: crate::model::EventKind::MetaEvent,
             map_id: 1509,
             waypoint_code: "[&BB8OAAA=]".to_string(),
             schedule: EventSchedule::FixedUtcMinutes {

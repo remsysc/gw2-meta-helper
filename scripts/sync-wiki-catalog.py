@@ -213,11 +213,15 @@ def main():
                 suffix += 1
             seen_ids.add(event_id)
 
+            event_kind = "world_boss" if bar_key in ("core-wb", "core-hwb") else "meta_event"
+
             catalog.append({
                 "id": event_id,
                 "name": display_name,
                 "zone": zone_name,
+                "bar_name": bar_name,
                 "category": category,
+                "kind": event_kind,
                 "map_id": map_id,
                 "waypoint_code": chatlink,
                 "schedule": infer_schedule(starts),

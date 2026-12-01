@@ -7,7 +7,8 @@ use nexus::imgui::{
     Condition, StyleColor, TableColumnFlags, TableColumnSetup, TableFlags, Ui, Window,
 };
 
-use crate::state::{AddonState, TrackerTab};
+use crate::state::{AddonState, KindFilter, TrackerTab};
+use crate::ui::timeline_view::render_timeline_view;
 
 const COLOR_LIVE: [f32; 4] = [0.32, 0.88, 0.48, 1.0];
 const COLOR_URGENT: [f32; 4] = [1.0, 0.36, 0.32, 1.0];
@@ -27,12 +28,15 @@ pub fn render_tracker_window(ui: &Ui, state: &mut AddonState) {
     let mut opened = state.window_open;
     Window::new("GW2 Meta Helper")
         .opened(&mut opened)
-        .size([560.0, 410.0], Condition::FirstUseEver)
-        .size_constraints([420.0, 260.0], [1200.0, 900.0])
+        .size([720.0, 460.0], Condition::FirstUseEver)
+        .size_constraints([460.0, 280.0], [1400.0, 960.0])
         .build(ui, || {
             render_header_bar(ui, state);
+            render_kind_filter_bar(ui, state);
             ui.separator();
-            if state.persisted.watchlist.is_empty() {
+            if state.active_tab == TrackerTab::Timeline {
+                render_timeline_view(ui, state);
+            } else if state.persisted.watchlist.is_empty() {
                 render_onboarding(ui, state);
             } else {
                 render_watchlist_table(ui, state);
@@ -51,6 +55,8 @@ fn render_header_bar(ui: &Ui, state: &mut AddonState) {
     ui.same_line();
     render_tab_button(ui, &mut state.active_tab, TrackerTab::Upcoming, "Upcoming");
     ui.same_line();
+    render_tab_button(ui, &mut state.active_tab, TrackerTab::Timeline, "Timeline");
+    ui.same_line();
     render_tab_button(ui, &mut state.active_tab, TrackerTab::All, "All");
     ui.same_line();
     render_tab_button(ui, &mut state.active_tab, TrackerTab::Done, "Done");
@@ -62,6 +68,25 @@ fn render_header_bar(ui: &Ui, state: &mut AddonState) {
         ui.text_disabled(format!("Map {map_id}"));
     } else {
         ui.text_disabled("No map");
+    }
+}
+
+fn render_kind_filter_bar(ui: &Ui, state: &mut AddonState) {
+    ui.text_disabled("Filter:");
+    for &kind in KindFilter::all() {
+        ui.same_line();
+        let selected = state.kind_filter == kind;
+        let tok = if selected {
+            Some(ui.push_style_color(StyleColor::Button, [0.22, 0.44, 0.58, 1.0]))
+        } else {
+            None
+        };
+        if ui.small_button(kind.label()) {
+            state.kind_filter = kind;
+        }
+        if let Some(t) = tok {
+            t.pop();
+        }
     }
 }
 
@@ -124,10 +149,16 @@ fn render_watchlist_table(ui: &Ui, state: &mut AddonState) {
         })
         .collect();
 
-    rows.retain(|row| match state.active_tab {
-        TrackerTab::Upcoming => !row.is_done && !row.entry.muted,
-        TrackerTab::All => state.persisted.settings.show_completed_in_main || !row.is_done,
-        TrackerTab::Done => row.is_done,
+    rows.retain(|row| {
+        if !state.kind_filter.matches(row.event.kind) {
+            return false;
+        }
+        match state.active_tab {
+            TrackerTab::Upcoming => !row.is_done && !row.entry.muted,
+            TrackerTab::All => state.persisted.settings.show_completed_in_main || !row.is_done,
+            TrackerTab::Done => row.is_done,
+            TrackerTab::Timeline => true,
+        }
     });
 
     rows.sort_by_key(|row| {
@@ -149,7 +180,7 @@ fn render_watchlist_table(ui: &Ui, state: &mut AddonState) {
             TrackerTab::Done => {
                 ui.text_disabled("No completed daily or weekly events yet.");
             }
-            TrackerTab::All => {
+            TrackerTab::All | TrackerTab::Timeline => {
                 ui.text_disabled("No events match the current view.");
             }
         }

@@ -114,6 +114,57 @@ pub fn event_timing(schedule: &EventSchedule, duration_minutes: u16, now_utc: i6
     }
 }
 
+pub fn occurrences_in_window(
+    schedule: &EventSchedule,
+    duration_minutes: u16,
+    window_start_utc: i64,
+    window_end_utc: i64,
+) -> Vec<(i64, i64)> {
+    if window_end_utc <= window_start_utc || duration_minutes == 0 {
+        return Vec::new();
+    }
+
+    let duration_secs = (duration_minutes as i64) * SECONDS_PER_MINUTE;
+    let first_day = daily_reset_start_utc(window_start_utc - duration_secs) - SECONDS_PER_DAY;
+    let last_day = daily_reset_start_utc(window_end_utc) + SECONDS_PER_DAY;
+
+    let mut starts = Vec::new();
+    let mut day = first_day;
+    while day <= last_day {
+        match schedule {
+            EventSchedule::Cycle {
+                offset_minutes,
+                interval_minutes,
+            } => {
+                let interval = (*interval_minutes).max(1) as i64;
+                let offset = (*offset_minutes as i64) % interval;
+                let mut minute = offset;
+                while minute < 1_440 {
+                    starts.push(day + minute * SECONDS_PER_MINUTE);
+                    minute += interval;
+                }
+            }
+            EventSchedule::FixedUtcMinutes { minutes_of_day } => {
+                for &minute in minutes_of_day {
+                    if minute < 1_440 {
+                        starts.push(day + (minute as i64) * SECONDS_PER_MINUTE);
+                    }
+                }
+            }
+        }
+        day += SECONDS_PER_DAY;
+    }
+
+    starts.sort_unstable();
+    starts.dedup();
+
+    starts
+        .into_iter()
+        .map(|start| (start, start + duration_secs))
+        .filter(|&(start, end)| end > window_start_utc && start < window_end_utc)
+        .collect()
+}
+
 pub fn format_countdown(seconds: i64) -> String {
     let clamped = seconds.max(0);
     let hours = clamped / 3_600;
@@ -215,5 +266,34 @@ mod tests {
         assert_eq!(timing.active_start_utc, Some(midnight - 600));
         assert_eq!(timing.seconds_remaining_active, Some(480));
         assert_eq!(timing.next_start_utc, midnight + 360 * 60);
+    }
+
+    #[test]
+    fn occurrences_in_window_handles_midnight_overlap_and_cycle() {
+        let fixed = EventSchedule::FixedUtcMinutes {
+            minutes_of_day: vec![1_425, 60],
+        };
+        let midnight = 1_700_006_400;
+        let window = occurrences_in_window(&fixed, 30, midnight - 300, midnight + 7_200);
+        assert_eq!(
+            window,
+            vec![
+                (midnight - 900, midnight + 900),
+                (midnight + 3_600, midnight + 5_400)
+            ]
+        );
+
+        let cycle = EventSchedule::Cycle {
+            offset_minutes: 30,
+            interval_minutes: 120,
+        };
+        let cycle_win = occurrences_in_window(&cycle, 20, midnight, midnight + 14_400);
+        assert_eq!(
+            cycle_win,
+            vec![
+                (midnight + 1_800, midnight + 3_000),
+                (midnight + 9_000, midnight + 10_200)
+            ]
+        );
     }
 }

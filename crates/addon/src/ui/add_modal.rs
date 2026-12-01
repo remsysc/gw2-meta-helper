@@ -1,12 +1,12 @@
 use gw2_meta_helper_core::catalog::all_events;
-use gw2_meta_helper_core::model::{EventCategory, RepeatMode};
+use gw2_meta_helper_core::model::{EventCategory, EventKind, RepeatMode};
 use gw2_meta_helper_core::schedule::{event_timing, format_countdown};
 use nexus::imgui::{
     ChildWindow, Condition, StyleColor, TabBar, TabItem, TableColumnFlags, TableColumnSetup,
     TableFlags, Ui, Window,
 };
 
-use crate::state::{AddonState, CustomEventDraft, CustomScheduleKind};
+use crate::state::{AddonState, CustomEventDraft, CustomScheduleKind, KindFilter};
 
 pub fn render_add_modal(ui: &Ui, state: &mut AddonState) {
     let mut opened = state.add_modal_open;
@@ -70,15 +70,34 @@ fn render_catalog_tab(ui: &Ui, state: &mut AddonState) {
         }
     }
 
+    ui.text_disabled("Type:");
+    for &kind in KindFilter::all() {
+        ui.same_line();
+        let selected = state.kind_filter == kind;
+        let tok = if selected {
+            Some(ui.push_style_color(StyleColor::Button, [0.22, 0.44, 0.58, 1.0]))
+        } else {
+            None
+        };
+        if ui.small_button(format!("{}##cat_kind", kind.label())) {
+            state.kind_filter = kind;
+        }
+        if let Some(t) = tok {
+            t.pop();
+        }
+    }
+
     ui.separator();
 
     let query = state.catalog_search.trim().to_lowercase();
     let filter_cat = state.catalog_category_filter;
+    let kind_filter = state.kind_filter;
     let now_utc = state.now_utc;
 
     let mut matching: Vec<_> = all_events(&state.builtin_catalog, &state.persisted.custom_events)
         .into_iter()
         .filter(|ev| filter_cat.is_none_or(|c| ev.category == c))
+        .filter(|ev| kind_filter.matches(ev.kind))
         .filter(|ev| {
             query.is_empty()
                 || ev.name.to_lowercase().contains(&query)
@@ -191,6 +210,18 @@ fn render_custom_tab(ui: &Ui, state: &mut AddonState) {
     ui.input_text("Zone / Label", &mut draft.zone)
         .hint("e.g. Wizard's Tower")
         .build();
+
+    let kind_labels: Vec<&str> = EventKind::all().iter().map(|k| k.label()).collect();
+    let mut kind_idx = EventKind::all()
+        .iter()
+        .position(|k| *k == draft.kind)
+        .unwrap_or(0);
+    ui.set_next_item_width(140.0);
+    if ui.combo_simple_string("Event Type", &mut kind_idx, &kind_labels) {
+        if let Some(&selected_kind) = EventKind::all().get(kind_idx) {
+            draft.kind = selected_kind;
+        }
+    }
 
     ui.set_next_item_width(140.0);
     ui.input_int("Map ID", &mut draft.map_id).build();

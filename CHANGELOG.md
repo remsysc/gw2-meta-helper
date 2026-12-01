@@ -2,6 +2,14 @@
 
 All notable changes to `gw2-meta-helper` live in this file. The project follows semantic versioning.
 
+## [0.3.0] - 2026-12-02
+
+### Added
+
+- `EventKind` (`world_boss` and `meta_event`) and `bar_name` metadata across all 78 events in `catalog.json` plus `--kind` filtering in `gw2-meta-helper-driver`.
+- **All Types**, **World Bosses**, and **Meta Events** filter buttons in the main tracker window, Timeline view, and Catalog browser, plus an **Event Type** selector on custom events.
+- GW2 Wiki-style horizontal **Timeline** tab in the main window showing grouped event and world boss bars in chronological UTC order with a live red `NOW` line, `-2h` / `Now` / `+2h` controls, `Watched only` toggle, hover tooltips, left-click watch toggle, and right-click waypoint copy.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

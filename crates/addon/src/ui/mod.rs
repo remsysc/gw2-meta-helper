@@ -1,6 +1,7 @@
 mod add_modal;
 mod alert_banner;
 mod options_tab;
+mod timeline_view;
 mod tracker_window;
 
 use nexus::imgui::Ui;

@@ -75,18 +75,53 @@ pub enum EventSchedule {
     },
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EventKind {
+    WorldBoss,
+    #[default]
+    MetaEvent,
+}
+
+impl EventKind {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::WorldBoss => "World Boss",
+            Self::MetaEvent => "Meta Event",
+        }
+    }
+
+    pub fn all() -> &'static [Self] {
+        &[Self::MetaEvent, Self::WorldBoss]
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EventDefinition {
     pub id: String,
     pub name: String,
     pub zone: String,
+    #[serde(default)]
+    pub bar_name: String,
     pub category: EventCategory,
+    #[serde(default)]
+    pub kind: EventKind,
     pub map_id: u32,
     pub waypoint_code: String,
     pub schedule: EventSchedule,
     pub duration_minutes: u16,
     #[serde(default)]
     pub is_custom: bool,
+}
+
+impl EventDefinition {
+    pub fn display_bar_name(&self) -> &str {
+        if self.bar_name.trim().is_empty() {
+            &self.zone
+        } else {
+            &self.bar_name
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
