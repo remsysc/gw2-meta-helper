@@ -62,6 +62,7 @@ pub fn tick(
     let mut actions = Vec::new();
     let global_auto_copy = state.settings.auto_copy_waypoint;
     let global_auto_complete = state.settings.auto_complete_on_map;
+    let has_api_key = !state.settings.gw2_api_key.trim().is_empty();
     let custom_events = state.custom_events.clone();
 
     for entry in &mut state.watchlist {
@@ -79,7 +80,10 @@ pub fn tick(
         if on_target_map {
             let done_now =
                 is_completed_for_current_window(entry.repeat_mode, entry.completed_at_utc, now_utc);
-            let allow_auto_complete = entry.auto_complete_on_map.unwrap_or(global_auto_complete);
+            let tracked_by_api =
+                has_api_key && (event.api_worldboss_id.is_some() || event.api_mapchest_id.is_some());
+            let allow_auto_complete =
+                !tracked_by_api && entry.auto_complete_on_map.unwrap_or(global_auto_complete);
             if !done_now
                 && allow_auto_complete
                 && entry.repeat_mode != RepeatMode::Always
@@ -289,5 +293,18 @@ mod tests {
                 ..
             }
         ));
+    }
+
+    #[test]
+    fn skips_map_autocomplete_for_api_tracked_events_when_api_key_is_configured() {
+        let catalog = built_in_catalog();
+        let midnight = 1_700_006_400;
+        let mut state = state_with_tequatl(RepeatMode::Daily);
+        state.settings.gw2_api_key = "TEST-KEY".to_string();
+        let mut runtime = RuntimeAlertState::new();
+
+        let actions = tick(midnight + 30, Some(53), &mut state, &mut runtime, &catalog);
+        assert!(actions.is_empty());
+        assert_eq!(state.watchlist[0].completed_at_utc, None);
     }
 }

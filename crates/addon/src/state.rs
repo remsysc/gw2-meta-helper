@@ -1,6 +1,7 @@
 use std::path::PathBuf;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
+use gw2_meta_helper_core::api_sync::apply_api_completions;
 use gw2_meta_helper_core::catalog::{built_in_catalog, validate_custom_event};
 use gw2_meta_helper_core::model::{
     AlertAction, AlertSeverity, EventCategory, EventDefinition, EventKind, EventSchedule,
@@ -8,6 +9,8 @@ use gw2_meta_helper_core::model::{
 };
 use gw2_meta_helper_core::storage::{load_state, save_state};
 use gw2_meta_helper_core::tracker::{tick, RuntimeAlertState};
+
+use crate::api_client::ApiSyncHandle;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TrackerTab {
@@ -128,6 +131,9 @@ pub struct AddonState {
     pub pending_clipboard: Option<String>,
     pub clipboard_feedback: Option<(String, Instant)>,
     pub current_map_id: Option<u32>,
+    pub previous_map_id: Option<u32>,
+    pub api_sync: ApiSyncHandle,
+    pub last_api_sync_attempt: Option<Instant>,
     pub last_tick_at: Option<Instant>,
     pub now_utc: i64,
     pub dirty: bool,
@@ -160,6 +166,9 @@ impl AddonState {
             pending_clipboard: None,
             clipboard_feedback: None,
             current_map_id: None,
+            previous_map_id: None,
+            api_sync: ApiSyncHandle::new(),
+            last_api_sync_attempt: None,
             last_tick_at: None,
             now_utc: unix_now_utc(),
             dirty: false,
@@ -167,6 +176,8 @@ impl AddonState {
     }
 
     pub fn update_frame(&mut self, current_map_id: Option<u32>) {
+        let map_changed = self.previous_map_id.is_some() && self.previous_map_id != current_map_id;
+        self.previous_map_id = current_map_id;
         self.current_map_id = current_map_id;
         if let Some(map_id) = current_map_id {
             if map_id != 0 {
@@ -175,6 +186,36 @@ impl AddonState {
             }
         }
         let now_instant = Instant::now();
+
+        if let Some(Ok(snapshot)) = self.api_sync.take_completed() {
+            let completed_ids = apply_api_completions(
+                unix_now_utc(),
+                &snapshot,
+                &mut self.persisted,
+                &self.builtin_catalog,
+            );
+            if !completed_ids.is_empty() {
+                self.banners
+                    .retain(|b| b.is_test || !completed_ids.contains(&b.event_id));
+                self.dirty = true;
+            }
+        }
+
+        let api_key = self.persisted.settings.gw2_api_key.trim();
+        if !api_key.is_empty() {
+            let interval_secs = self.persisted.settings.api_sync_interval_seconds.max(60) as u64;
+            let should_sync = match self.last_api_sync_attempt {
+                None => true,
+                Some(prev) => {
+                    let elapsed = now_instant.duration_since(prev).as_secs();
+                    elapsed >= interval_secs || (map_changed && elapsed >= 60)
+                }
+            };
+            if should_sync {
+                self.last_api_sync_attempt = Some(now_instant);
+                self.api_sync.trigger_sync(api_key.to_string());
+            }
+        }
 
         if let Some((_, copied_at)) = &self.clipboard_feedback {
             if now_instant.duration_since(*copied_at).as_secs_f32() >= 2.5 {
@@ -409,6 +450,15 @@ impl AddonState {
         });
         self.dirty = true;
         Ok(())
+    }
+
+    pub fn trigger_manual_sync(&mut self) {
+        let key = self.persisted.settings.gw2_api_key.trim().to_string();
+        if key.is_empty() {
+            return;
+        }
+        self.last_api_sync_attempt = Some(Instant::now());
+        self.api_sync.trigger_sync(key);
     }
 
     pub fn trigger_test_alert(&mut self, lead_minutes: u16) {

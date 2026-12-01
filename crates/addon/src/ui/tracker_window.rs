@@ -96,6 +96,30 @@ fn render_kind_filter_bar(ui: &Ui, state: &mut AddonState) {
     if ui.is_item_hovered() {
         ui.tooltip_text("Automatically copy waypoint to clipboard when an alert fires off-map");
     }
+
+    if !state.persisted.settings.gw2_api_key.trim().is_empty() {
+        ui.same_line();
+        let sync_status = state.api_sync.status();
+        if sync_status.in_flight {
+            ui.text_disabled("Syncing...");
+        } else if ui.small_button("Sync") {
+            state.trigger_manual_sync();
+        }
+        if ui.is_item_hovered() {
+            if let Some(err) = &sync_status.last_error {
+                ui.tooltip_text(format!("API sync error: {err}"));
+            } else if let (Some(at), Some((bosses, chests))) =
+                (sync_status.last_synced_at, sync_status.last_counts)
+            {
+                let secs = at.elapsed().as_secs();
+                ui.tooltip_text(format!(
+                    "Synced {secs}s ago ({bosses} bosses, {chests} chests)\nClick to refresh now"
+                ));
+            } else {
+                ui.tooltip_text("Sync GW2 API completions now");
+            }
+        }
+    }
 }
 
 fn render_tab_button(ui: &Ui, active: &mut TrackerTab, tab: TrackerTab, label: &str) {

@@ -71,6 +71,52 @@ pub fn render_options_tab(ui: &Ui, state: &mut AddonState) {
     }
 
     ui.separator();
+    ui.text("GW2 API Completion Sync (World Bosses & Hero's Choice Chests)");
+    ui.set_next_item_width(340.0);
+    if ui
+        .input_text("GW2 API Key", &mut state.persisted.settings.gw2_api_key)
+        .hint("Requires 'progression' permission")
+        .password(true)
+        .build()
+    {
+        state.last_api_sync_attempt = None;
+        state.dirty = true;
+    }
+
+    let mut sync_interval = state.persisted.settings.api_sync_interval_seconds as i32;
+    ui.set_next_item_width(180.0);
+    if Slider::new("Sync interval (sec)", 60, 600).build(ui, &mut sync_interval) {
+        state.persisted.settings.api_sync_interval_seconds = sync_interval.clamp(60, 600) as u16;
+        state.dirty = true;
+    }
+
+    let sync_status = state.api_sync.status();
+    let has_key = !state.persisted.settings.gw2_api_key.trim().is_empty();
+    if has_key {
+        if sync_status.in_flight {
+            ui.text_disabled("Syncing...");
+        } else if ui.button("Sync Now") {
+            state.trigger_manual_sync();
+        }
+        ui.same_line();
+        if let Some(err) = &sync_status.last_error {
+            ui.text_colored([1.0, 0.38, 0.35, 1.0], err);
+        } else if let (Some(at), Some((bosses, chests))) =
+            (sync_status.last_synced_at, sync_status.last_counts)
+        {
+            let secs = at.elapsed().as_secs();
+            ui.text_colored(
+                [0.35, 0.88, 0.48, 1.0],
+                format!("Synced {secs}s ago ({bosses} bosses, {chests} chests)"),
+            );
+        } else {
+            ui.text_disabled("Waiting for first sync");
+        }
+    } else {
+        ui.text_disabled("Add an API key with 'progression' scope to auto-complete killed bosses & metas.");
+    }
+
+    ui.separator();
     ui.text("Preview on-screen alert:");
     if ui.button("Test 5m Alert") {
         state.trigger_test_alert(5);
