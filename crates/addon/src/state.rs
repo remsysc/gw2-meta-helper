@@ -419,6 +419,8 @@ impl AddonState {
             waypoint_code: draft.waypoint_code.trim().to_string(),
             schedule,
             duration_minutes: draft.duration_minutes as u16,
+            api_worldboss_id: None,
+            api_mapchest_id: None,
             is_custom: true,
         };
 
