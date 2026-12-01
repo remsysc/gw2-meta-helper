@@ -51,7 +51,9 @@ pub fn render_alert_banners(ui: &Ui, state: &mut AddonState) {
                 hovered = ui.is_window_hovered();
 
                 let secs_left = (banner.occurrence_utc - now_utc).max(0);
-                let header = if is_urgent {
+                let header = if is_urgent && banner.on_target_map {
+                    format!("STARTING SOON (ON MAP)  {}", format_countdown(secs_left))
+                } else if is_urgent {
                     format!("STARTING SOON  {}", format_countdown(secs_left))
                 } else {
                     format!("UPCOMING  {}", format_countdown(secs_left))

@@ -27,6 +27,13 @@ pub fn render_options_tab(ui: &Ui, state: &mut AddonState) {
     }
 
     if ui.checkbox(
+        "1 min reminder even when already on map",
+        &mut settings.remind_1m_on_map,
+    ) {
+        state.dirty = true;
+    }
+
+    if ui.checkbox(
         "Show completed events in All tab",
         &mut settings.show_completed_in_main,
     ) {

@@ -181,6 +181,8 @@ pub struct GlobalSettings {
     pub auto_copy_waypoint: bool,
     #[serde(default = "default_true")]
     pub auto_complete_on_map: bool,
+    #[serde(default)]
+    pub remind_1m_on_map: bool,
     #[serde(default = "default_lead_times")]
     pub default_lead_times_minutes: Vec<u16>,
     #[serde(default = "default_banner_dismiss")]
@@ -210,6 +212,7 @@ impl Default for GlobalSettings {
         Self {
             auto_copy_waypoint: true,
             auto_complete_on_map: true,
+            remind_1m_on_map: false,
             default_lead_times_minutes: default_lead_times(),
             banner_auto_dismiss_seconds: default_banner_dismiss(),
             show_completed_in_main: true,
@@ -267,6 +270,7 @@ pub enum AlertAction {
         starts_in_seconds: i64,
         severity: AlertSeverity,
         copied_waypoint: bool,
+        on_target_map: bool,
     },
     CopyWaypoint {
         waypoint_code: String,
