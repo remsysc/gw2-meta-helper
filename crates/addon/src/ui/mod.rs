@@ -9,6 +9,7 @@ use crate::state::AddonState;
 
 pub fn render_main_and_alerts(ui: &Ui, state: &mut AddonState) {
     if let Some(code) = state.pending_clipboard.take() {
+        crate::clipboard::copy_text_to_clipboard(&code);
         ui.set_clipboard_text(&code);
     }
 
@@ -23,6 +24,7 @@ pub fn render_main_and_alerts(ui: &Ui, state: &mut AddonState) {
     }
 
     if let Some(code) = state.pending_clipboard.take() {
+        crate::clipboard::copy_text_to_clipboard(&code);
         ui.set_clipboard_text(&code);
     }
 
@@ -34,6 +36,7 @@ pub fn render_main_and_alerts(ui: &Ui, state: &mut AddonState) {
 pub fn render_options(ui: &Ui, state: &mut AddonState) {
     options_tab::render_options_tab(ui, state);
     if let Some(code) = state.pending_clipboard.take() {
+        crate::clipboard::copy_text_to_clipboard(&code);
         ui.set_clipboard_text(&code);
     }
     if state.dirty {

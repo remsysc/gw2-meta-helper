@@ -2,6 +2,20 @@
 
 All notable changes to `gw2-meta-helper` live in this file. The project follows semantic versioning.
 
+## [0.2.0] - 2026-12-02
+
+### Added
+
+- Full Guild Wars 2 Wiki `Event timers` catalog (78 events across Core Tyria, Living World Seasons 2 to 4, Heart of Thorns, Path of Fire, The Icebrood Saga, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and Public Instances).
+- Reproducible catalog generator script at `scripts/sync-wiki-catalog.py` using `Widget:Event_timer/data.json` and the official Guild Wars 2 API.
+- Direct Win32 `CF_UNICODETEXT` clipboard writes alongside ImGui clipboard copy so waypoint links copy reliably on Windows and Proton even when the main tracker window is closed.
+- Automatic alert banner dismissal when MumbleLink reports arrival on the event's `map_id`.
+
+### Changed
+
+- Expanded `EventCategory` to match every non-festival category on the Guild Wars 2 Wiki `Event timers` page, keeping `"world_boss"` as a deserialization alias for `core_tyria`.
+- Sorted the catalog browser by live and upcoming countdown and updated starter pack IDs to match the Wiki catalog.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added

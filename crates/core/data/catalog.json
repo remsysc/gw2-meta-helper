@@ -1,202 +1,1263 @@
 [
   {
-    "id": "wb_tequatl",
-    "name": "Tequatl the Sunless",
-    "zone": "Sparkfly Fen",
-    "category": "world_boss",
-    "map_id": 53,
-    "waypoint_code": "[&BNABAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 0, "interval_minutes": 180 },
-    "duration_minutes": 15
-  },
-  {
-    "id": "wb_taidha",
+    "id": "core_wb_admiral_taidha_covington",
     "name": "Admiral Taidha Covington",
     "zone": "Bloodtide Coast",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 73,
     "waypoint_code": "[&BKgBAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 0, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 0,
+      "interval_minutes": 180
+    },
     "duration_minutes": 15
   },
   {
-    "id": "wb_svanir_shaman",
+    "id": "core_wb_svanir_shaman_chief",
     "name": "Svanir Shaman Chief",
     "zone": "Wayfarer Foothills",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 28,
     "waypoint_code": "[&BMIDAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 15, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 15,
+      "interval_minutes": 120
+    },
     "duration_minutes": 15
   },
   {
-    "id": "wb_megadestroyer",
+    "id": "core_wb_megadestroyer",
     "name": "Megadestroyer",
     "zone": "Mount Maelstrom",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 39,
     "waypoint_code": "[&BM0CAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 30, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 30,
+      "interval_minutes": 180
+    },
     "duration_minutes": 15
   },
   {
-    "id": "wb_fire_elemental",
+    "id": "core_wb_fire_elemental",
     "name": "Fire Elemental",
     "zone": "Metrica Province",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 35,
     "waypoint_code": "[&BEcAAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 45, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 45,
+      "interval_minutes": 120
+    },
     "duration_minutes": 15
   },
   {
-    "id": "wb_shatterer",
+    "id": "core_wb_the_shatterer",
     "name": "The Shatterer",
     "zone": "Blazeridge Steppes",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 20,
     "waypoint_code": "[&BE4DAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 180
+    },
     "duration_minutes": 15
   },
   {
-    "id": "wb_triple_trouble",
-    "name": "Triple Trouble",
-    "zone": "Bloodtide Coast",
-    "category": "world_boss",
-    "map_id": 73,
-    "waypoint_code": "[&BKoBAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 180 },
-    "duration_minutes": 20
-  },
-  {
-    "id": "wb_great_jungle_wurm",
+    "id": "core_wb_great_jungle_wurm",
     "name": "Great Jungle Wurm",
     "zone": "Caledon Forest",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 34,
     "waypoint_code": "[&BEEFAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 75, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 75,
+      "interval_minutes": 120
+    },
     "duration_minutes": 15
   },
   {
-    "id": "wb_modniir_ulgoth",
+    "id": "core_wb_modniir_ulgoth",
     "name": "Modniir Ulgoth",
     "zone": "Harathi Hinterlands",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 17,
     "waypoint_code": "[&BLAAAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 90, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 90,
+      "interval_minutes": 180
+    },
     "duration_minutes": 15
   },
   {
-    "id": "wb_shadow_behemoth",
+    "id": "core_wb_shadow_behemoth",
     "name": "Shadow Behemoth",
     "zone": "Queensdale",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 15,
     "waypoint_code": "[&BPcAAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 105, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 105,
+      "interval_minutes": 120
+    },
     "duration_minutes": 15
   },
   {
-    "id": "wb_golem_mark_ii",
-    "name": "Golem Mark II",
-    "zone": "Mount Maelstrom",
-    "category": "world_boss",
-    "map_id": 39,
-    "waypoint_code": "[&BNQCAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 120, "interval_minutes": 180 },
-    "duration_minutes": 15
-  },
-  {
-    "id": "wb_karka_queen",
-    "name": "Karka Queen",
-    "zone": "Southsun Cove",
-    "category": "world_boss",
-    "map_id": 873,
-    "waypoint_code": "[&BNUGAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 120, "interval_minutes": 180 },
-    "duration_minutes": 15
-  },
-  {
-    "id": "wb_claw_of_jormag",
+    "id": "core_wb_claw_of_jormag",
     "name": "Claw of Jormag",
     "zone": "Frostgorge Sound",
-    "category": "world_boss",
+    "category": "core_tyria",
     "map_id": 30,
     "waypoint_code": "[&BHoCAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 150, "interval_minutes": 180 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 150,
+      "interval_minutes": 180
+    },
     "duration_minutes": 15
   },
   {
-    "id": "hot_chak_gerent",
-    "name": "Chak Gerent",
-    "zone": "Tangled Depths",
-    "category": "heart_of_thorns",
-    "map_id": 1045,
-    "waypoint_code": "[&BA4IAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 30, "interval_minutes": 120 },
+    "id": "core_wb_golem_mark_ii",
+    "name": "Golem Mark II",
+    "zone": "Mount Maelstrom",
+    "category": "core_tyria",
+    "map_id": 39,
+    "waypoint_code": "[&BNQCAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 120,
+      "interval_minutes": 180
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "core_hwb_triple_trouble",
+    "name": "Triple Trouble",
+    "zone": "Bloodtide Coast",
+    "category": "core_tyria",
+    "map_id": 73,
+    "waypoint_code": "[&BKoBAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        60,
+        240,
+        480,
+        750,
+        1020,
+        1200
+      ]
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "core_hwb_karka_queen",
+    "name": "Karka Queen",
+    "zone": "Southsun Cove",
+    "category": "core_tyria",
+    "map_id": 873,
+    "waypoint_code": "[&BNUGAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        120,
+        360,
+        630,
+        900,
+        1080,
+        1380
+      ]
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "core_hwb_tequatl_the_sunless",
+    "name": "Tequatl the Sunless",
+    "zone": "Sparkfly Fen",
+    "category": "core_tyria",
+    "map_id": 53,
+    "waypoint_code": "[&BNABAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        180,
+        420,
+        690,
+        960,
+        1140
+      ]
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "core_la_timberline_falls",
+    "name": "Ley-Line Anomaly: Timberline Falls",
+    "zone": "Timberline Falls",
+    "category": "core_tyria",
+    "map_id": 29,
+    "waypoint_code": "[&BEwCAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 20,
+      "interval_minutes": 360
+    },
     "duration_minutes": 20
   },
   {
-    "id": "hot_octovine",
+    "id": "core_la_iron_marches",
+    "name": "Ley-Line Anomaly: Iron Marches",
+    "zone": "Iron Marches",
+    "category": "core_tyria",
+    "map_id": 25,
+    "waypoint_code": "[&BOcBAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 140,
+      "interval_minutes": 360
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "core_la_gendarran_fields",
+    "name": "Ley-Line Anomaly: Gendarran Fields",
+    "zone": "Gendarran Fields",
+    "category": "core_tyria",
+    "map_id": 24,
+    "waypoint_code": "[&BOQAAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 260,
+      "interval_minutes": 360
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "core_in_defeat_scarlet_s_minions",
+    "name": "Scarlet's Invasions (Defeat Scarlet's minions)",
+    "zone": "Gendarran Fields",
+    "category": "core_tyria",
+    "map_id": 24,
+    "waypoint_code": "[&BOQAAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "core_fi_diessa_plateau",
+    "name": "Fractal Incursions: Diessa Plateau",
+    "zone": "Diessa Plateau",
+    "category": "core_tyria",
+    "map_id": 32,
+    "waypoint_code": "[&BN0AAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 240
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "core_fi_brisban_wildlands",
+    "name": "Fractal Incursions: Brisban Wildlands",
+    "zone": "Brisban Wildlands",
+    "category": "core_tyria",
+    "map_id": 54,
+    "waypoint_code": "[&BHUAAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 120,
+      "interval_minutes": 240
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "core_fi_snowden_drifts",
+    "name": "Fractal Incursions: Snowden Drifts",
+    "zone": "Snowden Drifts",
+    "category": "core_tyria",
+    "map_id": 31,
+    "waypoint_code": "[&BLQAAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 180,
+      "interval_minutes": 240
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "core_fi_kessex_hills",
+    "name": "Fractal Incursions: Kessex Hills",
+    "zone": "Kessex Hills",
+    "category": "core_tyria",
+    "map_id": 23,
+    "waypoint_code": "[&BBIAAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 0,
+      "interval_minutes": 240
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "lws2_dt_sandstorm",
+    "name": "Sandstorm",
+    "zone": "Dry Top",
+    "category": "living_world_season_2",
+    "map_id": 988,
+    "waypoint_code": "[&BIAHAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 40,
+      "interval_minutes": 60
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "hot_vb_night_bosses",
+    "name": "Night Bosses",
+    "zone": "Verdant Brink",
+    "category": "heart_of_thorns",
+    "map_id": 1052,
+    "waypoint_code": "[&BAgIAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 10,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "hot_ab_defending_tarir_pylons",
+    "name": "Defending Tarir (Pylons)",
+    "zone": "Auric Basin",
+    "category": "heart_of_thorns",
+    "map_id": 1043,
+    "waypoint_code": "[&BN0HAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        90,
+        210,
+        330,
+        450,
+        570,
+        690,
+        810,
+        930,
+        1050,
+        1170,
+        1290,
+        1410
+      ]
+    },
+    "duration_minutes": 45
+  },
+  {
+    "id": "hot_ab_challenges",
+    "name": "Challenges",
+    "zone": "Auric Basin",
+    "category": "heart_of_thorns",
+    "map_id": 1043,
+    "waypoint_code": "[&BGwIAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 45,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "hot_ab_battle_in_tarir_octovine",
     "name": "Battle in Tarir (Octovine)",
     "zone": "Auric Basin",
     "category": "heart_of_thorns",
     "map_id": 1043,
-    "waypoint_code": "[&BMYHAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 120 },
+    "waypoint_code": "[&BAIIAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
     "duration_minutes": 20
   },
   {
-    "id": "hot_dragons_stand",
-    "name": "Dragon's Stand",
+    "id": "hot_td_king_of_the_jungle_chak_gerent",
+    "name": "King of the Jungle (Chak Gerent)",
+    "zone": "Tangled Depths",
+    "category": "heart_of_thorns",
+    "map_id": 1045,
+    "waypoint_code": "[&BPUHAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 30,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "hot_ds_start_advancing_on_the_blighting_towers",
+    "name": "Start advancing on the Blighting Towers",
     "zone": "Dragon's Stand",
     "category": "heart_of_thorns",
     "map_id": 1041,
     "waypoint_code": "[&BBAIAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 90, "interval_minutes": 120 },
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 90,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 120
+  },
+  {
+    "id": "lws3_ld_saidra_s_haven",
+    "name": "Lake Doric: Saidra's Haven",
+    "zone": "Lake Doric",
+    "category": "living_world_season_3",
+    "map_id": 1185,
+    "waypoint_code": "[&BK0JAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
     "duration_minutes": 45
   },
   {
-    "id": "pof_casino_blitz",
-    "name": "Casino Blitz",
+    "id": "lws3_ld_new_loamhurst",
+    "name": "Lake Doric: New Loamhurst",
+    "zone": "Lake Doric",
+    "category": "living_world_season_3",
+    "map_id": 1185,
+    "waypoint_code": "[&BLQJAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        105,
+        225,
+        345,
+        465,
+        585,
+        705,
+        825,
+        945,
+        1065,
+        1185,
+        1305,
+        1425
+      ]
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "lws3_ld_noran_s_homestead",
+    "name": "Lake Doric: Noran's Homestead",
+    "zone": "Lake Doric",
+    "category": "living_world_season_3",
+    "map_id": 1185,
+    "waypoint_code": "[&BK8JAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 30,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "pof_co_rounds_1_to_3",
+    "name": "Crystal Oasis: Rounds 1 to 3",
     "zone": "Crystal Oasis",
     "category": "path_of_fire",
     "map_id": 1210,
     "waypoint_code": "[&BLsKAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 5, "interval_minutes": 120 },
-    "duration_minutes": 15
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 5,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 16
   },
   {
-    "id": "pof_choya_pinata",
-    "name": "Choya Pinata",
+    "id": "pof_co_pinata_reset",
+    "name": "Crystal Oasis: Pinata/Reset",
     "zone": "Crystal Oasis",
     "category": "path_of_fire",
     "map_id": 1210,
     "waypoint_code": "[&BLsKAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 21, "interval_minutes": 120 },
-    "duration_minutes": 10
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 21,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 9
   },
   {
-    "id": "ibs_dragonstorm",
-    "name": "Dragonstorm (Public)",
-    "zone": "Eye of the North",
-    "category": "icebrood_saga",
-    "map_id": 1409,
-    "waypoint_code": "[&BAkMAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 120 },
+    "id": "pof_dh_buried_treasure",
+    "name": "Buried Treasure",
+    "zone": "Desert Highlands",
+    "category": "path_of_fire",
+    "map_id": 1211,
+    "waypoint_code": "[&BGsKAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
     "duration_minutes": 20
   },
   {
-    "id": "eod_dragons_end",
-    "name": "The Battle for the Jade Sea (Soo-Won)",
+    "id": "pof_er_the_path_to_ascension_augury_rock",
+    "name": "The Path to Ascension: Augury Rock",
+    "zone": "Elon Riverlands",
+    "category": "path_of_fire",
+    "map_id": 1228,
+    "waypoint_code": "[&BFMKAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 90,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 25
+  },
+  {
+    "id": "pof_er_doppelganger",
+    "name": "Doppelganger",
+    "zone": "Elon Riverlands",
+    "category": "path_of_fire",
+    "map_id": 1228,
+    "waypoint_code": "[&BFMKAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        115,
+        235,
+        355,
+        475,
+        595,
+        715,
+        835,
+        955,
+        1075,
+        1195,
+        1315,
+        1435
+      ]
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "pof_td_maws_of_torment",
+    "name": "Maws of Torment",
+    "zone": "The Desolation",
+    "category": "path_of_fire",
+    "map_id": 1226,
+    "waypoint_code": "[&BKMKAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "pof_td_junundu_rising",
+    "name": "Junundu Rising",
+    "zone": "The Desolation",
+    "category": "path_of_fire",
+    "map_id": 1226,
+    "waypoint_code": "[&BMEKAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 30,
+      "interval_minutes": 60
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "pof_dv_serpents_ire",
+    "name": "Serpents' Ire",
+    "zone": "Domain of Vabbi",
+    "category": "path_of_fire",
+    "map_id": 1248,
+    "waypoint_code": "[&BHQKAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 30,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "pof_dv_forged_with_fire",
+    "name": "Forged with Fire",
+    "zone": "Domain of Vabbi",
+    "category": "path_of_fire",
+    "map_id": 1248,
+    "waypoint_code": "[&BO0KAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 0,
+      "interval_minutes": 60
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "lws4_di_palawadan",
+    "name": "Palawadan",
+    "zone": "Domain of Istan",
+    "category": "living_world_season_4",
+    "map_id": 1263,
+    "waypoint_code": "[&BAkLAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        105,
+        225,
+        345,
+        465,
+        585,
+        705,
+        825,
+        945,
+        1065,
+        1185,
+        1305,
+        1425
+      ]
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "lws4_jb_escorts",
+    "name": "Escorts",
+    "zone": "Jahai Bluffs",
+    "category": "living_world_season_4",
+    "map_id": 1301,
+    "waypoint_code": "[&BIMLAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "lws4_jb_death_branded_shatterer",
+    "name": "Death-Branded Shatterer",
+    "zone": "Jahai Bluffs",
+    "category": "living_world_season_4",
+    "map_id": 1301,
+    "waypoint_code": "[&BJMLAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 75,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "lws4_tp_thunderhead_keep",
+    "name": "Thunderhead Keep",
+    "zone": "Thunderhead Peaks",
+    "category": "living_world_season_4",
+    "map_id": 1310,
+    "waypoint_code": "[&BLsLAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        105,
+        225,
+        345,
+        465,
+        585,
+        705,
+        825,
+        945,
+        1065,
+        1185,
+        1305,
+        1425
+      ]
+    },
+    "duration_minutes": 5
+  },
+  {
+    "id": "lws4_tp_the_oil_floes",
+    "name": "The Oil Floes",
+    "zone": "Thunderhead Peaks",
+    "category": "living_world_season_4",
+    "map_id": 1310,
+    "waypoint_code": "[&BKYLAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 45,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "lws5_gv_effigy",
+    "name": "Effigy",
+    "zone": "Grothmar Valley",
+    "category": "icebrood_saga",
+    "map_id": 1330,
+    "waypoint_code": "[&BA4MAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 10,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "lws5_gv_doomlore_shrine",
+    "name": "Doomlore Shrine",
+    "zone": "Grothmar Valley",
+    "category": "icebrood_saga",
+    "map_id": 1330,
+    "waypoint_code": "[&BA4MAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 38,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 22
+  },
+  {
+    "id": "lws5_gv_ooze_pits",
+    "name": "Ooze Pits",
+    "zone": "Grothmar Valley",
+    "category": "icebrood_saga",
+    "map_id": 1330,
+    "waypoint_code": "[&BPgLAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 65,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "lws5_gv_metal_concert",
+    "name": "Metal Concert",
+    "zone": "Grothmar Valley",
+    "category": "icebrood_saga",
+    "map_id": 1330,
+    "waypoint_code": "[&BPgLAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 100,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "lws5_bm_drakkar_and_spirits_of_the_wild",
+    "name": "Drakkar and Spirits of the Wild",
+    "zone": "Bjora Marches",
+    "category": "icebrood_saga",
+    "map_id": 1343,
+    "waypoint_code": "[&BDkMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 65,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 35
+  },
+  {
+    "id": "lws5_bm_defend_jora_s_keep",
+    "name": "Defend Jora's Keep",
+    "zone": "Bjora Marches",
+    "category": "icebrood_saga",
+    "map_id": 1343,
+    "waypoint_code": "[&BCcMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 105,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "lws5_bm_shards_and_construct",
+    "name": "Shards and Construct",
+    "zone": "Bjora Marches",
+    "category": "icebrood_saga",
+    "map_id": 1343,
+    "waypoint_code": "[&BCcMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 0,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 5
+  },
+  {
+    "id": "lws5_bm_icebrood_champions",
+    "name": "Icebrood Champions",
+    "zone": "Bjora Marches",
+    "category": "icebrood_saga",
+    "map_id": 1343,
+    "waypoint_code": "[&BCcMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 5,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "eod_sp_aetherblade_assault",
+    "name": "Aetherblade Assault",
+    "zone": "Seitung Province",
+    "category": "end_of_dragons",
+    "map_id": 1442,
+    "waypoint_code": "[&BGUNAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 90,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "eod_nkc_kaineng_blackout",
+    "name": "Kaineng Blackout",
+    "zone": "New Kaineng City",
+    "category": "end_of_dragons",
+    "map_id": 1438,
+    "waypoint_code": "[&BBkNAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 0,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 40
+  },
+  {
+    "id": "eod_ew_gang_war",
+    "name": "Gang War",
+    "zone": "The Echovald Wilds",
+    "category": "end_of_dragons",
+    "map_id": 1452,
+    "waypoint_code": "[&BMwMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 30,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 35
+  },
+  {
+    "id": "eod_ew_aspenwood",
+    "name": "Aspenwood",
+    "zone": "The Echovald Wilds",
+    "category": "end_of_dragons",
+    "map_id": 1452,
+    "waypoint_code": "[&BPkMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 100,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "eod_de_preparations",
+    "name": "Preparations",
     "zone": "Dragon's End",
     "category": "end_of_dragons",
     "map_id": 1422,
     "waypoint_code": "[&BKIMAAA=]",
-    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 120 },
-    "duration_minutes": 45
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        13,
+        53,
+        120,
+        133,
+        173,
+        240,
+        253,
+        293,
+        360,
+        373,
+        413,
+        480,
+        493,
+        533,
+        600,
+        613,
+        653,
+        720,
+        733,
+        773,
+        840,
+        853,
+        893,
+        960,
+        973,
+        1013,
+        1080,
+        1093,
+        1133,
+        1200,
+        1213,
+        1253,
+        1320,
+        1333,
+        1373
+      ]
+    },
+    "duration_minutes": 5
+  },
+  {
+    "id": "eod_de_jade_maw",
+    "name": "Jade Maw",
+    "zone": "Dragon's End",
+    "category": "end_of_dragons",
+    "map_id": 1422,
+    "waypoint_code": "[&BKIMAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        5,
+        45,
+        125,
+        165,
+        245,
+        285,
+        365,
+        405,
+        485,
+        525,
+        605,
+        645,
+        725,
+        765,
+        845,
+        885,
+        965,
+        1005,
+        1085,
+        1125,
+        1205,
+        1245,
+        1325,
+        1365
+      ]
+    },
+    "duration_minutes": 8
+  },
+  {
+    "id": "eod_de_the_battle_for_the_jade_sea",
+    "name": "The Battle for the Jade Sea",
+    "zone": "Dragon's End",
+    "category": "end_of_dragons",
+    "map_id": 1422,
+    "waypoint_code": "[&BKIMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 60
+  },
+  {
+    "id": "soto_sa_unlocking_the_wizard_s_tower",
+    "name": "Unlocking the Wizard's Tower",
+    "zone": "Skywatch Archipelago",
+    "category": "secrets_of_the_obscure",
+    "map_id": 1510,
+    "waypoint_code": "[&BL4NAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 25
+  },
+  {
+    "id": "soto_wt_target_practice",
+    "name": "Target Practice",
+    "zone": "The Wizard's Tower",
+    "category": "secrets_of_the_obscure",
+    "map_id": 1509,
+    "waypoint_code": "[&BB8OAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 40
+  },
+  {
+    "id": "soto_wt_fly_by_night",
+    "name": "Fly by Night",
+    "zone": "The Wizard's Tower",
+    "category": "secrets_of_the_obscure",
+    "map_id": 1509,
+    "waypoint_code": "[&BB8OAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        115,
+        235,
+        355,
+        475,
+        595,
+        715,
+        835,
+        955,
+        1075,
+        1195,
+        1315,
+        1435
+      ]
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "soto_wt_target_practice_fly_by_night",
+    "name": "Target Practice & Fly by Night",
+    "zone": "The Wizard's Tower",
+    "category": "secrets_of_the_obscure",
+    "map_id": 1509,
+    "waypoint_code": "[&BB8OAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 100,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "soto_am_defense_of_amnytas",
+    "name": "Defense of Amnytas",
+    "zone": "Amnytas",
+    "category": "secrets_of_the_obscure",
+    "map_id": 1517,
+    "waypoint_code": "[&BDQOAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 0,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 25
+  },
+  {
+    "id": "jw_js_of_mists_and_monsters",
+    "name": "Of Mists and Monsters",
+    "zone": "Janthir Syntri",
+    "category": "janthir_wilds",
+    "map_id": 1554,
+    "waypoint_code": "[&BCoPAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 30,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 25
+  },
+  {
+    "id": "jw_bn_a_titanic_voyage",
+    "name": "A Titanic Voyage",
+    "zone": "Bava Nisos",
+    "category": "janthir_wilds",
+    "map_id": 1574,
+    "waypoint_code": "[&BGEPAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 80,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 25
+  },
+  {
+    "id": "voe_ss_hammerhart_rumble",
+    "name": "Hammerhart Rumble!",
+    "zone": "Shipwreck Strand",
+    "category": "visions_of_eternity",
+    "map_id": 1595,
+    "waypoint_code": "[&BJEPAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 40,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "voe_sw_secrets_of_the_weald",
+    "name": "Secrets of the Weald",
+    "zone": "Starlit Weald",
+    "category": "visions_of_eternity",
+    "map_id": 1593,
+    "waypoint_code": "[&BJ4PAAA=]",
+    "schedule": {
+      "type": "fixed_utc_minutes",
+      "minutes_of_day": [
+        0,
+        100,
+        220,
+        340,
+        460,
+        580,
+        700,
+        820,
+        940,
+        1060,
+        1180,
+        1300,
+        1420
+      ]
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "voe_eg_shackles_of_the_ancients",
+    "name": "Shackles of the Ancients",
+    "zone": "Eternity's Garden",
+    "category": "visions_of_eternity",
+    "map_id": 1622,
+    "waypoint_code": "[&BPwPAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 75,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 25
+  },
+  {
+    "id": "voe_lh_depths_of_cruelty",
+    "name": "Depths of Cruelty",
+    "zone": "Leyspring Hollows",
+    "category": "visions_of_eternity",
+    "map_id": 1633,
+    "waypoint_code": "[&BDYQAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 120,
+      "interval_minutes": 180
+    },
+    "duration_minutes": 30
+  },
+  {
+    "id": "public_eotn_twisted_marionette",
+    "name": "Twisted Marionette",
+    "zone": "Eye of the North",
+    "category": "public_instances",
+    "map_id": 1370,
+    "waypoint_code": "[&BAkMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 0,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "public_eotn_battle_for_lion_s_arch",
+    "name": "Battle For Lion's Arch",
+    "zone": "Eye of the North",
+    "category": "public_instances",
+    "map_id": 1370,
+    "waypoint_code": "[&BAkMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 30,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "public_eotn_dragonstorm",
+    "name": "Dragonstorm",
+    "zone": "Eye of the North",
+    "category": "public_instances",
+    "map_id": 1370,
+    "waypoint_code": "[&BAkMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 20
+  },
+  {
+    "id": "public_eotn_tower_of_nightmares",
+    "name": "Tower of Nightmares",
+    "zone": "Eye of the North",
+    "category": "public_instances",
+    "map_id": 1370,
+    "waypoint_code": "[&BAkMAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 90,
+      "interval_minutes": 120
+    },
+    "duration_minutes": 15
+  },
+  {
+    "id": "public_con_mount_balrior",
+    "name": "Convergence: Mount Balrior",
+    "zone": "Lowland Shore",
+    "category": "public_instances",
+    "map_id": 1550,
+    "waypoint_code": "[&BK4OAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 0,
+      "interval_minutes": 180
+    },
+    "duration_minutes": 10
+  },
+  {
+    "id": "public_con_outer_nayos",
+    "name": "Convergence: Outer Nayos",
+    "zone": "The Wizard's Tower",
+    "category": "public_instances",
+    "map_id": 1509,
+    "waypoint_code": "[&BB8OAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 90,
+      "interval_minutes": 180
+    },
+    "duration_minutes": 10
+  },
+  {
+    "id": "public_con_nexus_of_eternity",
+    "name": "Convergence: Nexus of Eternity",
+    "zone": "Leyspring Hollows",
+    "category": "public_instances",
+    "map_id": 1633,
+    "waypoint_code": "[&BB8QAAA=]",
+    "schedule": {
+      "type": "cycle",
+      "offset_minutes": 60,
+      "interval_minutes": 180
+    },
+    "duration_minutes": 10
   }
 ]

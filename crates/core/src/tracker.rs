@@ -137,6 +137,7 @@ pub fn tick(
                     event_id: event.id.clone(),
                     event_name: event.name.clone(),
                     zone: event.zone.clone(),
+                    map_id: event.map_id,
                     waypoint_code: event.waypoint_code.clone(),
                     occurrence_utc: timing.next_start_utc,
                     lead_time_minutes: lead_minutes,
@@ -160,7 +161,7 @@ mod tests {
     fn state_with_tequatl(repeat_mode: RepeatMode) -> PersistedState {
         let mut state = PersistedState::default();
         state.watchlist.push(WatchEntry {
-            event_id: "wb_tequatl".to_string(),
+            event_id: "core_hwb_tequatl_the_sunless".to_string(),
             lead_times_minutes: vec![5, 1],
             repeat_mode,
             auto_copy_waypoint: None,
@@ -187,6 +188,7 @@ mod tests {
         assert!(matches!(
             &actions_5m[1],
             AlertAction::ShowAlert {
+                map_id: 53,
                 lead_time_minutes: 5,
                 severity: AlertSeverity::Warning,
                 copied_waypoint: true,
@@ -202,6 +204,7 @@ mod tests {
         assert!(matches!(
             &actions_1m[1],
             AlertAction::ShowAlert {
+                map_id: 53,
                 lead_time_minutes: 1,
                 severity: AlertSeverity::Urgent,
                 copied_waypoint: true,
@@ -233,7 +236,7 @@ mod tests {
         assert_eq!(
             actions_active,
             vec![AlertAction::AutoCompleted {
-                event_id: "wb_tequatl".to_string(),
+                event_id: "core_hwb_tequatl_the_sunless".to_string(),
                 completed_at_utc: midnight + 30,
             }]
         );

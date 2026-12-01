@@ -6,7 +6,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 
 - Launch an isolated verification workspace with `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh launch <run_id>`.
 - Use a unique `<run_id>` per concurrent run so `/tmp/gw2-meta-helper-verify-<run_id>` is never shared.
-- Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh doctor <run_id>` and confirm `"status": "ok"` and `"catalog_count": 20`.
+- Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh doctor <run_id>` and confirm `"status": "ok"` and `"catalog_count": 78`.
 - Never point a verification run at a live Raidcore Nexus `addons/gw2_meta_helper/state.json` directory.
 
 ## Driving conventions

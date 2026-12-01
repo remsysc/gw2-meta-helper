@@ -22,10 +22,10 @@ Preconditions:
 - Isolated run initialized via `launch <run_id>` and verified via `doctor <run_id>`.
 - `state.json` has an empty `watchlist`.
 
-- **Search catalog.** Filter for Heart of Thorns events matching `octovine`. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> catalog --category heart_of_thorns --search octovine`. Exit code `0` and stdout include `hot_octovine` with `map_id: 1043` and `waypoint_code: "[&BMYHAAA=]"`.
-- **Watch an event.** Add `hot_octovine` as a `daily` event. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> watch --event hot_octovine --repeat daily`. Stdout shows `"event_id": "hot_octovine"`, `"repeat_mode": "daily"`, and `"lead_times_minutes": [5, 1]`.
-- **Confirm status view.** Inspect the watchlist at `2023-11-15T00:50:00Z` (`1700009400`). Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> status --now-utc 1700009400`. Stdout lists `hot_octovine` with `seconds_until_next: 600` (`01:00 UTC`), `is_live: false`, `is_done: false`.
-- **Remove watched event.** Remove `hot_octovine`. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> unwatch --event hot_octovine`, then re-run `status --now-utc 1700009400`. First output shows `"removed": true`; `status` outputs `[]`.
+- **Search catalog.** Filter for Heart of Thorns events matching `octovine`. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> catalog --category heart_of_thorns --search octovine`. Exit code `0` and stdout include `hot_ab_battle_in_tarir_octovine` with `map_id: 1043` and `waypoint_code: "[&BAIIAAA=]"`.
+- **Watch an event.** Add `hot_ab_battle_in_tarir_octovine` as a `daily` event. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> watch --event hot_ab_battle_in_tarir_octovine --repeat daily`. Stdout shows `"event_id": "hot_ab_battle_in_tarir_octovine"`, `"repeat_mode": "daily"`, and `"lead_times_minutes": [5, 1]`.
+- **Confirm status view.** Inspect the watchlist at `2023-11-15T00:50:00Z` (`1700009400`). Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> status --now-utc 1700009400`. Stdout lists `hot_ab_battle_in_tarir_octovine` with `seconds_until_next: 600` (`01:00 UTC`), `is_live: false`, `is_done: false`.
+- **Remove watched event.** Remove `hot_ab_battle_in_tarir_octovine`. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> unwatch --event hot_ab_battle_in_tarir_octovine`, then re-run `status --now-utc 1700009400`. First output shows `"removed": true`; `status` outputs `[]`.
 - **Proof.** Save the stdout of `catalog`, `watch`, `status`, `unwatch`, and a copy of `/tmp/gw2-meta-helper-verify-<run_id>/state.json` to `/tmp/gw2-meta-helper-proofs/<run_id>/`.
 
 ## Gotchas

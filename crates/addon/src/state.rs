@@ -66,6 +66,7 @@ pub struct ActiveBanner {
     pub event_id: String,
     pub event_name: String,
     pub zone: String,
+    pub map_id: u32,
     pub waypoint_code: String,
     pub occurrence_utc: i64,
     pub lead_time_minutes: u16,
@@ -127,6 +128,12 @@ impl AddonState {
 
     pub fn update_frame(&mut self, current_map_id: Option<u32>) {
         self.current_map_id = current_map_id;
+        if let Some(map_id) = current_map_id {
+            if map_id != 0 {
+                self.banners
+                    .retain(|b| b.is_test || b.map_id == 0 || b.map_id != map_id);
+            }
+        }
         let now_instant = Instant::now();
 
         if let Some((_, copied_at)) = &self.clipboard_feedback {
@@ -161,6 +168,7 @@ impl AddonState {
                     event_id,
                     event_name,
                     zone,
+                    map_id,
                     waypoint_code,
                     occurrence_utc,
                     lead_time_minutes,
@@ -173,6 +181,7 @@ impl AddonState {
                         event_id,
                         event_name,
                         zone,
+                        map_id,
                         waypoint_code,
                         occurrence_utc,
                         lead_time_minutes,
@@ -248,11 +257,11 @@ impl AddonState {
 
     pub fn quick_add_starter_pack(&mut self) {
         for event_id in [
-            "wb_tequatl",
-            "wb_shatterer",
-            "hot_chak_gerent",
-            "hot_octovine",
-            "ibs_dragonstorm",
+            "core_hwb_tequatl_the_sunless",
+            "core_wb_the_shatterer",
+            "hot_td_king_of_the_jungle_chak_gerent",
+            "hot_ab_battle_in_tarir_octovine",
+            "public_eotn_dragonstorm",
         ] {
             self.watch_event(event_id, RepeatMode::Daily);
         }
@@ -377,6 +386,7 @@ impl AddonState {
             event_id: "__test_alert__".to_string(),
             event_name: "Tequatl the Sunless (Preview)".to_string(),
             zone: "Sparkfly Fen".to_string(),
+            map_id: 53,
             waypoint_code: waypoint,
             occurrence_utc: now + (lead_minutes as i64) * 60,
             lead_time_minutes: lead_minutes,

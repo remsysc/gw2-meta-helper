@@ -3,39 +3,61 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum EventCategory {
-    WorldBoss,
+    #[serde(alias = "world_boss")]
+    CoreTyria,
+    #[serde(alias = "living_world_season_2")]
+    LivingWorldSeason2,
     HeartOfThorns,
+    #[serde(alias = "living_world_season_3")]
+    LivingWorldSeason3,
     PathOfFire,
+    #[serde(alias = "living_world_season_4")]
+    LivingWorldSeason4,
     IcebroodSaga,
     EndOfDragons,
     SecretsOfTheObscure,
     JanthirWilds,
+    VisionsOfEternity,
+    PublicInstances,
+    SpecialEvents,
     Custom,
 }
 
 impl EventCategory {
     pub fn label(self) -> &'static str {
         match self {
-            Self::WorldBoss => "World Boss",
+            Self::CoreTyria => "Core Tyria",
+            Self::LivingWorldSeason2 => "Living World Season 2",
             Self::HeartOfThorns => "Heart of Thorns",
+            Self::LivingWorldSeason3 => "Living World Season 3",
             Self::PathOfFire => "Path of Fire",
-            Self::IcebroodSaga => "Icebrood Saga",
+            Self::LivingWorldSeason4 => "Living World Season 4",
+            Self::IcebroodSaga => "The Icebrood Saga",
             Self::EndOfDragons => "End of Dragons",
             Self::SecretsOfTheObscure => "Secrets of the Obscure",
             Self::JanthirWilds => "Janthir Wilds",
+            Self::VisionsOfEternity => "Visions of Eternity",
+            Self::PublicInstances => "Public Instances",
+            Self::SpecialEvents => "Special Events",
             Self::Custom => "Custom",
         }
     }
 
     pub fn all() -> &'static [Self] {
         &[
-            Self::WorldBoss,
+            Self::CoreTyria,
+            Self::LivingWorldSeason2,
             Self::HeartOfThorns,
+            Self::LivingWorldSeason3,
             Self::PathOfFire,
+            Self::LivingWorldSeason4,
             Self::IcebroodSaga,
             Self::EndOfDragons,
             Self::SecretsOfTheObscure,
             Self::JanthirWilds,
+            Self::VisionsOfEternity,
+            Self::PublicInstances,
+            Self::SpecialEvents,
             Self::Custom,
         ]
     }
@@ -189,6 +211,7 @@ pub enum AlertAction {
         event_id: String,
         event_name: String,
         zone: String,
+        map_id: u32,
         waypoint_code: String,
         occurrence_utc: i64,
         lead_time_minutes: u16,

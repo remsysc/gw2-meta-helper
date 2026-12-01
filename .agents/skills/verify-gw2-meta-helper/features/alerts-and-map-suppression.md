@@ -20,9 +20,9 @@ Alerts and map suppression fires a 5-minute warning and a 1-minute urgent alert 
 Preconditions:
 
 - Isolated run initialized via `launch <run_id>` and verified via `doctor <run_id>`.
-- Reference timestamp `1700006400` (`00:00:00 UTC`), when `wb_tequatl` (`map_id: 53`, `[&BNABAAA=]`) starts.
+- Reference timestamp `1700006400` (`00:00:00 UTC`), when `core_hwb_tequatl_the_sunless` (`map_id: 53`, `[&BNABAAA=]`) starts.
 
-- **Watch Tequatl.** Add `wb_tequatl` with `daily` repeat. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> watch --event wb_tequatl --repeat daily`. Exit code `0`.
+- **Watch Tequatl.** Add `core_hwb_tequatl_the_sunless` with `daily` repeat. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> watch --event core_hwb_tequatl_the_sunless --repeat daily`. Exit code `0`.
 - **Trigger 5-minute warning off-map.** Tick at T-295s (`1700006105`) on Queensdale (`--map-id 15`). Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> tick --now-utc 1700006105 --map-id 15`. Stdout returns `copy_waypoint` with `"[&BNABAAA=]"` and `show_alert` with `"lead_time_minutes": 5`, `"severity": "warning"`, `"copied_waypoint": true`.
 - **Verify deduplication.** Tick again at T-250s (`1700006150`) on map `15`. Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> tick --now-utc 1700006150 --map-id 15`. Stdout returns `[]`.
 - **Verify map suppression at 1 minute.** Tick at T-55s (`1700006345`) while already on Sparkfly Fen (`--map-id 53`). Run `.agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec <run_id> tick --now-utc 1700006345 --map-id 53`. Stdout returns `[]` and does not emit `copy_waypoint`.

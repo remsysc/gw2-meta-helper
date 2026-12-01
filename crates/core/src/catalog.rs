@@ -165,7 +165,7 @@ mod tests {
     #[test]
     fn embedded_catalog_parses_and_has_unique_ids() {
         let catalog = built_in_catalog();
-        assert!(!catalog.is_empty());
+        assert!(catalog.len() >= 70);
         let mut seen = std::collections::HashSet::new();
         for event in &catalog {
             assert!(seen.insert(event.id.clone()), "duplicate id {}", event.id);
@@ -173,6 +173,8 @@ mod tests {
             assert!(event.duration_minutes > 0);
             assert!(event.map_id > 0);
         }
+        let legacy: EventCategory = serde_json::from_str("\"world_boss\"").unwrap();
+        assert_eq!(legacy, EventCategory::CoreTyria);
     }
 
     #[test]

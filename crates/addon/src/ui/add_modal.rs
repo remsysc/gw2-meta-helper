@@ -34,9 +34,10 @@ fn render_catalog_tab(ui: &Ui, state: &mut AddonState) {
         .build();
 
     ui.same_line();
+    let all_known = all_events(&state.builtin_catalog, &state.persisted.custom_events);
     let mut categories: Vec<Option<EventCategory>> = vec![None];
     for &cat in EventCategory::all() {
-        if cat != EventCategory::Custom {
+        if all_known.iter().any(|ev| ev.category == cat) {
             categories.push(Some(cat));
         }
     }
@@ -75,16 +76,27 @@ fn render_catalog_tab(ui: &Ui, state: &mut AddonState) {
     let filter_cat = state.catalog_category_filter;
     let now_utc = state.now_utc;
 
-    let matching: Vec<_> = all_events(&state.builtin_catalog, &state.persisted.custom_events)
+    let mut matching: Vec<_> = all_events(&state.builtin_catalog, &state.persisted.custom_events)
         .into_iter()
         .filter(|ev| filter_cat.is_none_or(|c| ev.category == c))
         .filter(|ev| {
             query.is_empty()
                 || ev.name.to_lowercase().contains(&query)
                 || ev.zone.to_lowercase().contains(&query)
+                || ev.category.label().to_lowercase().contains(&query)
         })
         .cloned()
         .collect();
+
+    matching.sort_by_key(|ev| {
+        let timing = event_timing(&ev.schedule, ev.duration_minutes, now_utc);
+        let live_rank = if timing.active_start_utc.is_some() {
+            0_u8
+        } else {
+            1_u8
+        };
+        (live_rank, timing.seconds_until_next)
+    });
 
     let mut toggle_watch: Option<(String, bool)> = None;
     let mut copy_wp: Option<String> = None;

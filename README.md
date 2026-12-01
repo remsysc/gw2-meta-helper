@@ -4,10 +4,10 @@ A Raidcore Nexus addon for Guild Wars 2 that tracks meta events and world bosses
 
 ## Features
 
-- Built-in catalog of 20 Guild Wars 2 world bosses and expansion meta events with UTC schedules and waypoint chat links.
+- Built-in catalog of 78 events synced from the Guild Wars 2 Wiki [Event timers](https://wiki.guildwars2.com/wiki/Event_timers) schedule across Core Tyria, Living World Seasons 2 to 4, Heart of Thorns, Path of Fire, The Icebrood Saga, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and Public Instances.
 - Custom event form supporting repeating UTC cycles, fixed UTC start times, and a **Use Current Map** button populated from MumbleLink.
-- Floating 5-minute warning and 1-minute urgent alert banners with **Copy WP**, **Mark Done**, and **Dismiss** controls.
-- Automatic waypoint clipboard copy when an alert fires, with a global toggle in Nexus options.
+- Floating 5-minute warning and 1-minute urgent alert banners with **Copy WP**, **Mark Done**, and **Dismiss** controls that auto-dismiss as soon as you arrive on the event map.
+- Automatic waypoint clipboard copy when an alert fires (via Win32 clipboard and ImGui), with a global toggle in Nexus options.
 - MumbleLink `map_id` suppression that silences alerts and skips clipboard overwrites when you are already on the event map.
 - `Always`, `Daily` (00:00 UTC), and `Weekly` (Monday 07:30 UTC) repeat modes, plus optional auto-completion when you are on the target map while an event is live.
 
@@ -36,6 +36,12 @@ Run an isolated headless verification journey against the core engine and JSON p
 .agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh doctor local-check
 .agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh exec local-check catalog --search octovine
 .agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh cleanup local-check
+```
+
+Refresh `crates/core/data/catalog.json` from the Guild Wars 2 Wiki and official API:
+
+```bash
+python3 scripts/sync-wiki-catalog.py
 ```
 
 Cross-compile the Windows and Proton DLL from Linux after installing `rustup` and `cargo-xwin`:

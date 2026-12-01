@@ -74,13 +74,19 @@ fn parse_repeat(raw: Option<String>) -> Result<RepeatMode, String> {
 
 fn parse_category(raw: &str) -> Result<EventCategory, String> {
     match raw {
-        "world_boss" => Ok(EventCategory::WorldBoss),
+        "core_tyria" | "world_boss" => Ok(EventCategory::CoreTyria),
+        "living_world_season_2" | "living_world_season2" => Ok(EventCategory::LivingWorldSeason2),
         "heart_of_thorns" => Ok(EventCategory::HeartOfThorns),
+        "living_world_season_3" | "living_world_season3" => Ok(EventCategory::LivingWorldSeason3),
         "path_of_fire" => Ok(EventCategory::PathOfFire),
+        "living_world_season_4" | "living_world_season4" => Ok(EventCategory::LivingWorldSeason4),
         "icebrood_saga" => Ok(EventCategory::IcebroodSaga),
         "end_of_dragons" => Ok(EventCategory::EndOfDragons),
         "secrets_of_the_obscure" => Ok(EventCategory::SecretsOfTheObscure),
         "janthir_wilds" => Ok(EventCategory::JanthirWilds),
+        "visions_of_eternity" => Ok(EventCategory::VisionsOfEternity),
+        "public_instances" => Ok(EventCategory::PublicInstances),
+        "special_events" => Ok(EventCategory::SpecialEvents),
         "custom" => Ok(EventCategory::Custom),
         other => Err(format!("Unknown category: {other}")),
     }

@@ -21,7 +21,7 @@ What readiness looks like:
 - `cargo build` exits `0` and produces `target/debug/gw2-meta-helper-driver`.
 - `/tmp/gw2-meta-helper-verify-<run_id>` exists for disposable `state.json` and `runtime.json`.
 - `/tmp/gw2-meta-helper-proofs/<run_id>` exists for proof artifacts.
-- Starting from an empty `RUN_DIR` requires no seed step: `storage::load_state` initializes `PersistedState::default()` and embeds all 20 built-in GW2 events from `catalog.json`.
+- `storage::load_state` initializes `PersistedState::default()` and embeds all 78 built-in GW2 events from `catalog.json`.
 
 Teardown is handled by **Cleanup** below.
 
@@ -33,7 +33,7 @@ Run the read-only health check before driving any feature:
 .agents/skills/verify-gw2-meta-helper/scripts/verify-gw2-meta-helper.sh doctor <run_id>
 ```
 
-Confirm exit code `0` and JSON output showing `"status": "ok"`, `"catalog_count": 20`, and `"state_path": "/tmp/gw2-meta-helper-verify-<run_id>/state.json"`. Do not share `<run_id>` across concurrent runs.
+Confirm exit code `0` and JSON output showing `"status": "ok"`, `"catalog_count": 78`, and `"state_path": "/tmp/gw2-meta-helper-verify-<run_id>/state.json"`. Do not share `<run_id>` across concurrent runs.
 
 ## Drive
 
