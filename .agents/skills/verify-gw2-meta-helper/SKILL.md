@@ -44,7 +44,7 @@ Run any feature journey through the helper's `exec` subcommand:
 ```
 
 Available driver subcommands:
-- `catalog [--search <text>] [--category <snake_case>]`
+- `catalog [--search <text>] [--category <snake_case>] [--kind world_boss|meta_event]`
 - `watch --event <id> [--repeat always|daily|weekly]`
 - `unwatch --event <id>`
 - `add-custom --name <name> --zone <zone> --map-id <u32> --waypoint <wp> (--cycle <offset:interval> | --fixed <HH:MM,...>) --duration <min> [--repeat always|daily|weekly]`
@@ -55,6 +55,7 @@ Available driver subcommands:
 
 Follow the exact journeys in [`features/`](features/README.md):
 - [Watchlist and catalog](features/watchlist-and-catalog.md)
+- [Timeline](features/timeline.md)
 - [Alerts and map suppression](features/alerts-and-map-suppression.md)
 - [Daily and weekly resets](features/daily-weekly-resets.md)
 - [Custom events](features/custom-events.md)
@@ -71,12 +72,13 @@ Proof standards:
 
 | Surface | Verified by this skill | Requires live GW2 + Raidcore Nexus (`.dll`) |
 | --- | --- | --- |
-| Built-in 20-event catalog & search | Yes | — |
-| Custom event validation & persistence | Yes | Custom form `Use Current Map` button |
+| Built-in 78-event catalog, search & kind filter | Yes (`catalog`, `--kind`) | In-game `All Types` / `World Bosses` / `Meta Events` UI buttons |
+| Wiki-style horizontal Timeline (`occurrences_in_window`) | `cargo test` unit test only | Horizontal ImGui bars, `NOW` line, and bar clicks |
+| Custom event validation & persistence | Yes | Custom form `Use Current Map (<id>)` button & `Event Type` combo |
 | UTC schedule math & midnight wrap | Yes | — |
-| 5m / 1m alert firing & deduplication | Yes | Floating ImGui alert banner rendering |
+| 5m / 1m alert firing & deduplication | Yes | Floating ImGui alert banner & arrival auto-dismiss |
 | MumbleLink `map_id` suppression & auto-complete | Simulated via `--map-id` flag | Live shared-memory read from `Gw2-64.exe` |
-| `CopyWaypoint` action emission | Yes (`AlertAction::CopyWaypoint`) | Win32 / Wine clipboard (`ui.set_clipboard_text`) |
+| `CopyWaypoint` action emission | Yes (`AlertAction::CopyWaypoint`) | Win32 `CF_UNICODETEXT` + `ui.set_clipboard_text` via Wine/Windows |
 | Daily (`00:00 UTC`) & Weekly (`Mon 07:30 UTC`) resets | Yes | — |
 
 Any row with an entry in the right-hand column remains unverified at the OS/game boundary until `gw2_meta_helper.dll` is built with `scripts/build-dll.sh` and loaded inside Raidcore Nexus.
