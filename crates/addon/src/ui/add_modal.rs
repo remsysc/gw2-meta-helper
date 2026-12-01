@@ -2,8 +2,8 @@ use gw2_meta_helper_core::catalog::all_events;
 use gw2_meta_helper_core::model::{EventCategory, EventKind, RepeatMode};
 use gw2_meta_helper_core::schedule::{event_timing, format_countdown};
 use nexus::imgui::{
-    ChildWindow, Condition, StyleColor, TabBar, TabItem, TableColumnFlags, TableColumnSetup,
-    TableFlags, Ui, Window,
+    ChildWindow, Condition, Selectable, StyleColor, TabBar, TabItem, TableColumnFlags,
+    TableColumnSetup, TableFlags, Ui, Window,
 };
 
 use crate::state::{AddonState, CustomEventDraft, CustomScheduleKind, KindFilter};
@@ -141,7 +141,7 @@ fn render_catalog_tab(ui: &Ui, state: &mut AddonState) {
             ui.table_setup_column_with(TableColumnSetup {
                 name: "Action",
                 flags: TableColumnFlags::WIDTH_FIXED,
-                init_width_or_weight: 120.0,
+                init_width_or_weight: 84.0,
                 ..TableColumnSetup::new("Action")
             });
             ui.table_headers_row();
@@ -160,7 +160,14 @@ fn render_catalog_tab(ui: &Ui, state: &mut AddonState) {
                 }
 
                 ui.table_next_column();
-                ui.text(&event.name);
+                if Selectable::new(&event.name).build(ui)
+                    && !event.waypoint_code.trim().is_empty()
+                {
+                    copy_wp = Some(event.waypoint_code.clone());
+                }
+                if ui.is_item_hovered() && !event.waypoint_code.trim().is_empty() {
+                    ui.tooltip_text(format!("Click to copy {}", event.waypoint_code));
+                }
 
                 ui.table_next_column();
                 ui.text_disabled(&event.zone);
@@ -174,13 +181,6 @@ fn render_catalog_tab(ui: &Ui, state: &mut AddonState) {
                     color.pop();
                 } else if ui.small_button("Watch") {
                     toggle_watch = Some((event.id.clone(), true));
-                }
-
-                if !event.waypoint_code.trim().is_empty() {
-                    ui.same_line();
-                    if ui.small_button("WP") {
-                        copy_wp = Some(event.waypoint_code.clone());
-                    }
                 }
             }
         });
