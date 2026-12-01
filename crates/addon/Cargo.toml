@@ -1,0 +1,16 @@
+[package]
+name = "gw2-meta-helper-addon"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+
+[lib]
+name = "gw2_meta_helper"
+crate-type = ["cdylib"]
+
+[dependencies]
+gw2-meta-helper-core = { path = "../core" }
+nexus = { git = "https://github.com/zerthox/nexus-rs", features = ["mumble"] }

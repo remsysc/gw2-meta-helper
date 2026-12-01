@@ -1,0 +1,396 @@
+use std::path::PathBuf;
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
+
+use gw2_meta_helper_core::catalog::{built_in_catalog, validate_custom_event};
+use gw2_meta_helper_core::model::{
+    AlertAction, AlertSeverity, EventCategory, EventDefinition, EventSchedule, PersistedState,
+    RepeatMode, WatchEntry,
+};
+use gw2_meta_helper_core::storage::{load_state, save_state};
+use gw2_meta_helper_core::tracker::{tick, RuntimeAlertState};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TrackerTab {
+    Upcoming,
+    All,
+    Done,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CustomScheduleKind {
+    Cycle,
+    FixedUtc,
+}
+
+#[derive(Debug, Clone)]
+pub struct CustomEventDraft {
+    pub name: String,
+    pub zone: String,
+    pub map_id: i32,
+    pub waypoint_code: String,
+    pub schedule_kind: CustomScheduleKind,
+    pub cycle_offset_minutes: i32,
+    pub cycle_interval_minutes: i32,
+    pub fixed_utc_times: String,
+    pub duration_minutes: i32,
+    pub repeat_mode: RepeatMode,
+    pub remind_10m: bool,
+    pub remind_5m: bool,
+    pub remind_1m: bool,
+    pub error_message: Option<String>,
+}
+
+impl Default for CustomEventDraft {
+    fn default() -> Self {
+        Self {
+            name: String::new(),
+            zone: String::new(),
+            map_id: 0,
+            waypoint_code: String::new(),
+            schedule_kind: CustomScheduleKind::Cycle,
+            cycle_offset_minutes: 0,
+            cycle_interval_minutes: 120,
+            fixed_utc_times: String::from("01:00, 03:00"),
+            duration_minutes: 15,
+            repeat_mode: RepeatMode::Daily,
+            remind_10m: false,
+            remind_5m: true,
+            remind_1m: true,
+            error_message: None,
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct ActiveBanner {
+    pub event_id: String,
+    pub event_name: String,
+    pub zone: String,
+    pub waypoint_code: String,
+    pub occurrence_utc: i64,
+    pub lead_time_minutes: u16,
+    pub severity: AlertSeverity,
+    pub copied_waypoint: bool,
+    pub created_at: Instant,
+    pub is_test: bool,
+}
+
+pub struct AddonState {
+    pub storage_path: Option<PathBuf>,
+    pub builtin_catalog: Vec<EventDefinition>,
+    pub persisted: PersistedState,
+    pub runtime: RuntimeAlertState,
+    pub window_open: bool,
+    pub add_modal_open: bool,
+    pub active_tab: TrackerTab,
+    pub catalog_search: String,
+    pub catalog_category_filter: Option<EventCategory>,
+    pub catalog_default_repeat: RepeatMode,
+    pub custom_draft: CustomEventDraft,
+    pub banners: Vec<ActiveBanner>,
+    pub pending_clipboard: Option<String>,
+    pub clipboard_feedback: Option<(String, Instant)>,
+    pub current_map_id: Option<u32>,
+    pub last_tick_at: Option<Instant>,
+    pub now_utc: i64,
+    pub dirty: bool,
+}
+
+impl AddonState {
+    pub fn new(storage_path: Option<PathBuf>) -> Self {
+        let persisted = storage_path
+            .as_deref()
+            .and_then(|path| load_state(path).ok())
+            .unwrap_or_default();
+
+        Self {
+            storage_path,
+            builtin_catalog: built_in_catalog(),
+            persisted,
+            runtime: RuntimeAlertState::new(),
+            window_open: false,
+            add_modal_open: false,
+            active_tab: TrackerTab::Upcoming,
+            catalog_search: String::new(),
+            catalog_category_filter: None,
+            catalog_default_repeat: RepeatMode::Daily,
+            custom_draft: CustomEventDraft::default(),
+            banners: Vec::new(),
+            pending_clipboard: None,
+            clipboard_feedback: None,
+            current_map_id: None,
+            last_tick_at: None,
+            now_utc: unix_now_utc(),
+            dirty: false,
+        }
+    }
+
+    pub fn update_frame(&mut self, current_map_id: Option<u32>) {
+        self.current_map_id = current_map_id;
+        let now_instant = Instant::now();
+
+        if let Some((_, copied_at)) = &self.clipboard_feedback {
+            if now_instant.duration_since(*copied_at).as_secs_f32() >= 2.5 {
+                self.clipboard_feedback = None;
+            }
+        }
+
+        let should_tick = self
+            .last_tick_at
+            .is_none_or(|prev| now_instant.duration_since(prev).as_secs() >= 1);
+        if !should_tick {
+            return;
+        }
+        self.last_tick_at = Some(now_instant);
+        self.now_utc = unix_now_utc();
+
+        let actions = tick(
+            self.now_utc,
+            self.current_map_id,
+            &mut self.persisted,
+            &mut self.runtime,
+            &self.builtin_catalog,
+        );
+
+        for action in actions {
+            match action {
+                AlertAction::CopyWaypoint { waypoint_code } => {
+                    self.queue_clipboard(waypoint_code);
+                }
+                AlertAction::ShowAlert {
+                    event_id,
+                    event_name,
+                    zone,
+                    waypoint_code,
+                    occurrence_utc,
+                    lead_time_minutes,
+                    severity,
+                    copied_waypoint,
+                    ..
+                } => {
+                    self.banners.retain(|b| b.event_id != event_id);
+                    self.banners.push(ActiveBanner {
+                        event_id,
+                        event_name,
+                        zone,
+                        waypoint_code,
+                        occurrence_utc,
+                        lead_time_minutes,
+                        severity,
+                        copied_waypoint,
+                        created_at: now_instant,
+                        is_test: false,
+                    });
+                }
+                AlertAction::AutoCompleted { .. } => {
+                    self.dirty = true;
+                }
+            }
+        }
+
+        if self.dirty {
+            self.save_now();
+        }
+    }
+
+    pub fn queue_clipboard(&mut self, code: String) {
+        if code.trim().is_empty() {
+            return;
+        }
+        self.pending_clipboard = Some(code.clone());
+        self.clipboard_feedback = Some((code, Instant::now()));
+    }
+
+    pub fn save_now(&mut self) {
+        if let Some(path) = &self.storage_path {
+            if save_state(path, &self.persisted).is_ok() {
+                self.dirty = false;
+            }
+        } else {
+            self.dirty = false;
+        }
+    }
+
+    pub fn is_watched(&self, event_id: &str) -> bool {
+        self.persisted
+            .watchlist
+            .iter()
+            .any(|entry| entry.event_id == event_id)
+    }
+
+    pub fn watch_event(&mut self, event_id: &str, repeat_mode: RepeatMode) {
+        if self.is_watched(event_id) {
+            return;
+        }
+        self.persisted.watchlist.push(WatchEntry {
+            event_id: event_id.to_string(),
+            lead_times_minutes: self.persisted.settings.default_lead_times_minutes.clone(),
+            repeat_mode,
+            auto_copy_waypoint: None,
+            auto_complete_on_map: None,
+            muted: false,
+            completed_at_utc: None,
+        });
+        self.dirty = true;
+    }
+
+    pub fn unwatch_event(&mut self, event_id: &str) {
+        let before = self.persisted.watchlist.len();
+        self.persisted
+            .watchlist
+            .retain(|entry| entry.event_id != event_id);
+        self.banners.retain(|banner| banner.event_id != event_id);
+        self.runtime.clear_event(event_id);
+        if self.persisted.watchlist.len() != before {
+            self.dirty = true;
+        }
+    }
+
+    pub fn quick_add_starter_pack(&mut self) {
+        for event_id in [
+            "wb_tequatl",
+            "wb_shatterer",
+            "hot_chak_gerent",
+            "hot_octovine",
+            "ibs_dragonstorm",
+        ] {
+            self.watch_event(event_id, RepeatMode::Daily);
+        }
+    }
+
+    pub fn mark_done(&mut self, event_id: &str) {
+        let now = unix_now_utc();
+        if let Some(entry) = self
+            .persisted
+            .watchlist
+            .iter_mut()
+            .find(|e| e.event_id == event_id)
+        {
+            entry.completed_at_utc = Some(now);
+            self.banners.retain(|b| b.event_id != event_id);
+            self.dirty = true;
+        }
+    }
+
+    pub fn undo_done(&mut self, event_id: &str) {
+        if let Some(entry) = self
+            .persisted
+            .watchlist
+            .iter_mut()
+            .find(|e| e.event_id == event_id)
+        {
+            entry.completed_at_utc = None;
+            self.runtime.clear_event(event_id);
+            self.dirty = true;
+        }
+    }
+
+    pub fn add_custom_event_from_draft(&mut self) -> Result<(), String> {
+        let draft = &self.custom_draft;
+        let schedule = match draft.schedule_kind {
+            CustomScheduleKind::Cycle => {
+                if draft.cycle_interval_minutes <= 0 {
+                    return Err("Cycle interval must be greater than 0 minutes.".to_string());
+                }
+                let interval = draft.cycle_interval_minutes as u16;
+                let offset = draft.cycle_offset_minutes.rem_euclid(interval as i32) as u16;
+                EventSchedule::Cycle {
+                    offset_minutes: offset,
+                    interval_minutes: interval,
+                }
+            }
+            CustomScheduleKind::FixedUtc => {
+                let minutes_of_day =
+                    gw2_meta_helper_core::catalog::parse_utc_times_list(&draft.fixed_utc_times)?;
+                EventSchedule::FixedUtcMinutes { minutes_of_day }
+            }
+        };
+
+        if draft.duration_minutes <= 0 {
+            return Err("Duration must be greater than 0 minutes.".to_string());
+        }
+
+        let existing_ids: Vec<&str> = self
+            .builtin_catalog
+            .iter()
+            .chain(self.persisted.custom_events.iter())
+            .map(|e| e.id.as_str())
+            .collect();
+        let id = gw2_meta_helper_core::catalog::slugify_custom_id(&draft.name, &existing_ids);
+
+        let event = EventDefinition {
+            id: id.clone(),
+            name: draft.name.trim().to_string(),
+            zone: draft.zone.trim().to_string(),
+            category: EventCategory::Custom,
+            map_id: draft.map_id.max(0) as u32,
+            waypoint_code: draft.waypoint_code.trim().to_string(),
+            schedule,
+            duration_minutes: draft.duration_minutes as u16,
+            is_custom: true,
+        };
+
+        validate_custom_event(&event, &existing_ids).map_err(|err| err.to_string())?;
+
+        let mut leads = Vec::new();
+        if draft.remind_10m {
+            leads.push(10);
+        }
+        if draft.remind_5m {
+            leads.push(5);
+        }
+        if draft.remind_1m {
+            leads.push(1);
+        }
+        if leads.is_empty() {
+            leads.push(5);
+        }
+
+        self.persisted.custom_events.push(event);
+        self.persisted.watchlist.push(WatchEntry {
+            event_id: id,
+            lead_times_minutes: leads,
+            repeat_mode: draft.repeat_mode,
+            auto_copy_waypoint: None,
+            auto_complete_on_map: None,
+            muted: false,
+            completed_at_utc: None,
+        });
+        self.dirty = true;
+        Ok(())
+    }
+
+    pub fn trigger_test_alert(&mut self, lead_minutes: u16) {
+        let now = unix_now_utc();
+        let severity = if lead_minutes <= 1 {
+            AlertSeverity::Urgent
+        } else {
+            AlertSeverity::Warning
+        };
+        let waypoint = "[&BNABAAA=]".to_string();
+        let copied = self.persisted.settings.auto_copy_waypoint;
+        if copied {
+            self.queue_clipboard(waypoint.clone());
+        }
+        self.banners.retain(|b| b.event_id != "__test_alert__");
+        self.banners.push(ActiveBanner {
+            event_id: "__test_alert__".to_string(),
+            event_name: "Tequatl the Sunless (Preview)".to_string(),
+            zone: "Sparkfly Fen".to_string(),
+            waypoint_code: waypoint,
+            occurrence_utc: now + (lead_minutes as i64) * 60,
+            lead_time_minutes: lead_minutes,
+            severity,
+            copied_waypoint: copied,
+            created_at: Instant::now(),
+            is_test: true,
+        });
+    }
+}
+
+pub fn unix_now_utc() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}

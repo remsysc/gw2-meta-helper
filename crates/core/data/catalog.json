@@ -1,0 +1,202 @@
+[
+  {
+    "id": "wb_tequatl",
+    "name": "Tequatl the Sunless",
+    "zone": "Sparkfly Fen",
+    "category": "world_boss",
+    "map_id": 53,
+    "waypoint_code": "[&BNABAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 0, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_taidha",
+    "name": "Admiral Taidha Covington",
+    "zone": "Bloodtide Coast",
+    "category": "world_boss",
+    "map_id": 73,
+    "waypoint_code": "[&BKgBAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 0, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_svanir_shaman",
+    "name": "Svanir Shaman Chief",
+    "zone": "Wayfarer Foothills",
+    "category": "world_boss",
+    "map_id": 28,
+    "waypoint_code": "[&BMIDAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 15, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_megadestroyer",
+    "name": "Megadestroyer",
+    "zone": "Mount Maelstrom",
+    "category": "world_boss",
+    "map_id": 39,
+    "waypoint_code": "[&BM0CAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 30, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_fire_elemental",
+    "name": "Fire Elemental",
+    "zone": "Metrica Province",
+    "category": "world_boss",
+    "map_id": 35,
+    "waypoint_code": "[&BEcAAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 45, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_shatterer",
+    "name": "The Shatterer",
+    "zone": "Blazeridge Steppes",
+    "category": "world_boss",
+    "map_id": 20,
+    "waypoint_code": "[&BE4DAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_triple_trouble",
+    "name": "Triple Trouble",
+    "zone": "Bloodtide Coast",
+    "category": "world_boss",
+    "map_id": 73,
+    "waypoint_code": "[&BKoBAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 180 },
+    "duration_minutes": 20
+  },
+  {
+    "id": "wb_great_jungle_wurm",
+    "name": "Great Jungle Wurm",
+    "zone": "Caledon Forest",
+    "category": "world_boss",
+    "map_id": 34,
+    "waypoint_code": "[&BEEFAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 75, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_modniir_ulgoth",
+    "name": "Modniir Ulgoth",
+    "zone": "Harathi Hinterlands",
+    "category": "world_boss",
+    "map_id": 17,
+    "waypoint_code": "[&BLAAAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 90, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_shadow_behemoth",
+    "name": "Shadow Behemoth",
+    "zone": "Queensdale",
+    "category": "world_boss",
+    "map_id": 15,
+    "waypoint_code": "[&BPcAAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 105, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_golem_mark_ii",
+    "name": "Golem Mark II",
+    "zone": "Mount Maelstrom",
+    "category": "world_boss",
+    "map_id": 39,
+    "waypoint_code": "[&BNQCAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 120, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_karka_queen",
+    "name": "Karka Queen",
+    "zone": "Southsun Cove",
+    "category": "world_boss",
+    "map_id": 873,
+    "waypoint_code": "[&BNUGAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 120, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "wb_claw_of_jormag",
+    "name": "Claw of Jormag",
+    "zone": "Frostgorge Sound",
+    "category": "world_boss",
+    "map_id": 30,
+    "waypoint_code": "[&BHoCAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 150, "interval_minutes": 180 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "hot_chak_gerent",
+    "name": "Chak Gerent",
+    "zone": "Tangled Depths",
+    "category": "heart_of_thorns",
+    "map_id": 1045,
+    "waypoint_code": "[&BA4IAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 30, "interval_minutes": 120 },
+    "duration_minutes": 20
+  },
+  {
+    "id": "hot_octovine",
+    "name": "Battle in Tarir (Octovine)",
+    "zone": "Auric Basin",
+    "category": "heart_of_thorns",
+    "map_id": 1043,
+    "waypoint_code": "[&BMYHAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 120 },
+    "duration_minutes": 20
+  },
+  {
+    "id": "hot_dragons_stand",
+    "name": "Dragon's Stand",
+    "zone": "Dragon's Stand",
+    "category": "heart_of_thorns",
+    "map_id": 1041,
+    "waypoint_code": "[&BBAIAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 90, "interval_minutes": 120 },
+    "duration_minutes": 45
+  },
+  {
+    "id": "pof_casino_blitz",
+    "name": "Casino Blitz",
+    "zone": "Crystal Oasis",
+    "category": "path_of_fire",
+    "map_id": 1210,
+    "waypoint_code": "[&BLsKAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 5, "interval_minutes": 120 },
+    "duration_minutes": 15
+  },
+  {
+    "id": "pof_choya_pinata",
+    "name": "Choya Pinata",
+    "zone": "Crystal Oasis",
+    "category": "path_of_fire",
+    "map_id": 1210,
+    "waypoint_code": "[&BLsKAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 21, "interval_minutes": 120 },
+    "duration_minutes": 10
+  },
+  {
+    "id": "ibs_dragonstorm",
+    "name": "Dragonstorm (Public)",
+    "zone": "Eye of the North",
+    "category": "icebrood_saga",
+    "map_id": 1409,
+    "waypoint_code": "[&BAkMAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 120 },
+    "duration_minutes": 20
+  },
+  {
+    "id": "eod_dragons_end",
+    "name": "The Battle for the Jade Sea (Soo-Won)",
+    "zone": "Dragon's End",
+    "category": "end_of_dragons",
+    "map_id": 1422,
+    "waypoint_code": "[&BKIMAAA=]",
+    "schedule": { "type": "cycle", "offset_minutes": 60, "interval_minutes": 120 },
+    "duration_minutes": 45
+  }
+]
