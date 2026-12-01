@@ -335,7 +335,7 @@ fn segment_colors(
     is_watched: bool,
     is_live: bool,
 ) -> ([f32; 4], [f32; 4]) {
-    let base = match kind {
+    let base: [f32; 4] = match kind {
         EventKind::WorldBoss => match variant_index % 3 {
             0 => [0.56, 0.24, 0.24, 0.90],
             1 => [0.62, 0.33, 0.20, 0.90],
