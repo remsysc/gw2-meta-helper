@@ -189,15 +189,21 @@ impl AddonState {
         let now_instant = Instant::now();
 
         if let Some(Ok(snapshot)) = self.api_sync.take_completed() {
-            let completed_ids = apply_api_completions(
+            let diff = apply_api_completions(
                 unix_now_utc(),
                 &snapshot,
                 &mut self.persisted,
                 &self.builtin_catalog,
             );
-            if !completed_ids.is_empty() {
+            if !diff.completed.is_empty() {
                 self.banners
-                    .retain(|b| b.is_test || !completed_ids.contains(&b.event_id));
+                    .retain(|b| b.is_test || !diff.completed.contains(&b.event_id));
+                self.dirty = true;
+            }
+            if !diff.cleared.is_empty() {
+                for id in &diff.cleared {
+                    self.runtime.clear_event(id);
+                }
                 self.dirty = true;
             }
         }
