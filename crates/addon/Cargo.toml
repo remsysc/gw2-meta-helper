@@ -14,4 +14,5 @@ crate-type = ["cdylib"]
 [dependencies]
 gw2-meta-helper-core = { path = "../core" }
 nexus = { git = "https://github.com/zerthox/nexus-rs", features = ["mumble"] }
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Ole"] }
+serde_json = "1"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Networking_WinHttp", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Ole"] }

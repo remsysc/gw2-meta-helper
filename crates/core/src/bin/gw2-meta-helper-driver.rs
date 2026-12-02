@@ -258,6 +258,8 @@ fn cmd_add_custom(args: &[String]) -> Result<(), String> {
         waypoint_code,
         schedule,
         duration_minutes,
+        api_worldboss_id: None,
+        api_mapchest_id: None,
         is_custom: true,
     };
 
