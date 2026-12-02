@@ -192,6 +192,8 @@ mod tests {
                 minutes_of_day: vec![30, 150],
             },
             duration_minutes: 15,
+            api_worldboss_id: None,
+            api_mapchest_id: None,
             is_custom: true,
         };
         assert!(validate_custom_event(&valid, &[]).is_ok());
