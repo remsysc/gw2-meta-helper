@@ -4,7 +4,7 @@ use gw2_meta_helper_core::schedule::{
     event_timing, format_countdown, format_utc_hm, is_completed_for_current_window, EventTiming,
 };
 use nexus::imgui::{
-    Condition, StyleColor, TableColumnFlags, TableColumnSetup, TableFlags, Ui, Window,
+    Condition, Selectable, StyleColor, TableColumnFlags, TableColumnSetup, TableFlags, Ui, Window,
 };
 
 use crate::state::{AddonState, KindFilter, TrackerTab};
@@ -87,6 +87,14 @@ fn render_kind_filter_bar(ui: &Ui, state: &mut AddonState) {
         if let Some(t) = tok {
             t.pop();
         }
+    }
+
+    ui.same_line();
+    if ui.checkbox("Auto-copy WP", &mut state.persisted.settings.auto_copy_waypoint) {
+        state.dirty = true;
+    }
+    if ui.is_item_hovered() {
+        ui.tooltip_text("Automatically copy waypoint to clipboard when an alert fires off-map");
     }
 }
 
@@ -212,7 +220,7 @@ fn render_watchlist_table(ui: &Ui, state: &mut AddonState) {
     ui.table_setup_column_with(TableColumnSetup {
         name: "Actions",
         flags: TableColumnFlags::WIDTH_FIXED,
-        init_width_or_weight: 168.0,
+        init_width_or_weight: 126.0,
         ..TableColumnSetup::new("Actions")
     });
     ui.table_headers_row();
@@ -232,7 +240,9 @@ fn render_watchlist_table(ui: &Ui, state: &mut AddonState) {
         render_timer_cell(ui, row);
 
         ui.table_next_column();
-        render_event_cell(ui, row);
+        if render_event_cell(ui, row) && !row.event.waypoint_code.trim().is_empty() {
+            action_copy = Some(row.event.waypoint_code.clone());
+        }
 
         ui.table_next_column();
         let mut repeat_idx = RepeatMode::all()
@@ -248,16 +258,6 @@ fn render_watchlist_table(ui: &Ui, state: &mut AddonState) {
         }
 
         ui.table_next_column();
-        if !row.event.waypoint_code.trim().is_empty() {
-            if ui.small_button("WP") {
-                action_copy = Some(row.event.waypoint_code.clone());
-            }
-            if ui.is_item_hovered() {
-                ui.tooltip_text(format!("Copy waypoint {}", row.event.waypoint_code));
-            }
-            ui.same_line();
-        }
-
         if row.entry.repeat_mode != RepeatMode::Always {
             if row.is_done {
                 if ui.small_button("Undo") {
@@ -345,24 +345,38 @@ fn render_timer_cell(ui: &Ui, row: &DisplayRow) {
     }
 }
 
-fn render_event_cell(ui: &Ui, row: &DisplayRow) {
-    if row.is_done || row.entry.muted {
-        ui.text_disabled(&row.event.name);
+fn render_event_cell(ui: &Ui, row: &DisplayRow) -> bool {
+    let label = if row.on_map {
+        format!("{} [On map]", row.event.name)
+    } else if row.entry.muted {
+        format!("{} [Muted]", row.event.name)
     } else {
-        ui.text(&row.event.name);
-    }
-    if ui.is_item_hovered() {
-        ui.tooltip_text(format!(
-            "{} | Map {} | {}",
-            row.event.zone, row.event.map_id, row.event.waypoint_code
-        ));
+        row.event.name.clone()
+    };
+
+    let color_tok = if row.is_done || row.entry.muted {
+        Some(ui.push_style_color(StyleColor::Text, COLOR_MUTED))
+    } else if row.on_map {
+        Some(ui.push_style_color(StyleColor::Text, COLOR_ACCENT))
+    } else {
+        None
+    };
+
+    let clicked = Selectable::new(&label).build(ui);
+    if let Some(tok) = color_tok {
+        tok.pop();
     }
 
-    if row.on_map {
-        ui.same_line();
-        ui.text_colored(COLOR_ACCENT, "[On map]");
-    } else if row.entry.muted {
-        ui.same_line();
-        ui.text_disabled("[Muted]");
+    if ui.is_item_hovered() {
+        if row.event.waypoint_code.trim().is_empty() {
+            ui.tooltip_text(format!("{} | Map {}", row.event.zone, row.event.map_id));
+        } else {
+            ui.tooltip_text(format!(
+                "Click to copy {} | {} | Map {}",
+                row.event.waypoint_code, row.event.zone, row.event.map_id
+            ));
+        }
     }
+
+    clicked
 }

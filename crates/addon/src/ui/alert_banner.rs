@@ -2,7 +2,7 @@ use std::time::Instant;
 
 use gw2_meta_helper_core::model::AlertSeverity;
 use gw2_meta_helper_core::schedule::format_countdown;
-use nexus::imgui::{Condition, StyleColor, Ui, Window, WindowFlags};
+use nexus::imgui::{Condition, Selectable, StyleColor, Ui, Window, WindowFlags};
 
 use crate::state::AddonState;
 
@@ -58,9 +58,13 @@ pub fn render_alert_banners(ui: &Ui, state: &mut AddonState) {
                 };
                 ui.text_colored(border_color, header);
 
-                ui.text(&banner.event_name);
-                ui.same_line();
-                ui.text_disabled(format!("({})", banner.zone));
+                let title = format!("{} ({})", banner.event_name, banner.zone);
+                if Selectable::new(&title).build(ui) && !banner.waypoint_code.is_empty() {
+                    copy_wp = Some(banner.waypoint_code.clone());
+                }
+                if ui.is_item_hovered() && !banner.waypoint_code.is_empty() {
+                    ui.tooltip_text(format!("Click to copy {}", banner.waypoint_code));
+                }
 
                 if banner.copied_waypoint && !banner.waypoint_code.is_empty() {
                     ui.text_colored(
@@ -69,13 +73,6 @@ pub fn render_alert_banners(ui: &Ui, state: &mut AddonState) {
                     );
                 } else if !banner.waypoint_code.is_empty() {
                     ui.text_disabled(format!("Waypoint: {}", banner.waypoint_code));
-                }
-
-                if !banner.waypoint_code.is_empty() {
-                    if ui.small_button("Copy WP") {
-                        copy_wp = Some(banner.waypoint_code.clone());
-                    }
-                    ui.same_line();
                 }
 
                 if !banner.is_test {
