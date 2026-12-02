@@ -107,6 +107,7 @@ pub struct ActiveBanner {
     pub lead_time_minutes: u16,
     pub severity: AlertSeverity,
     pub copied_waypoint: bool,
+    pub on_target_map: bool,
     pub created_at: Instant,
     pub is_test: bool,
 }
@@ -182,7 +183,7 @@ impl AddonState {
         if let Some(map_id) = current_map_id {
             if map_id != 0 {
                 self.banners
-                    .retain(|b| b.is_test || b.map_id == 0 || b.map_id != map_id);
+                    .retain(|b| b.is_test || b.on_target_map || b.map_id == 0 || b.map_id != map_id);
             }
         }
         let now_instant = Instant::now();
@@ -255,6 +256,7 @@ impl AddonState {
                     lead_time_minutes,
                     severity,
                     copied_waypoint,
+                    on_target_map,
                     ..
                 } => {
                     self.banners.retain(|b| b.event_id != event_id);
@@ -268,6 +270,7 @@ impl AddonState {
                         lead_time_minutes,
                         severity,
                         copied_waypoint,
+                        on_target_map,
                         created_at: now_instant,
                         is_test: false,
                     });
@@ -486,6 +489,7 @@ impl AddonState {
             lead_time_minutes: lead_minutes,
             severity,
             copied_waypoint: copied,
+            on_target_map: false,
             created_at: Instant::now(),
             is_test: true,
         });
