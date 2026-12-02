@@ -132,4 +132,8 @@ pub fn render_options_tab(ui: &Ui, state: &mut AddonState) {
     if ui.button("Test 1m Alert") {
         state.trigger_test_alert(1);
     }
+    ui.same_line();
+    if ui.button("Test Multi Alert") {
+        state.trigger_test_multi_alert();
+    }
 }

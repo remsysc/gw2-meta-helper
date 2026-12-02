@@ -2,6 +2,24 @@
 
 All notable changes to `gw2-meta-helper` live in this file. The project follows semantic versioning.
 
+## [0.4.0] - 2026-12-02
+
+### Added
+
+- Clickable event names in the watchlist and catalog to copy waypoint chat links, plus an inline **Auto-copy WP** toggle in the tracker window.
+- Background Guild Wars 2 API completion sync (`worldbosses` and `mapchests`) with two-way daily completion reconciliation when entries clear on reset.
+- Optional **1 min reminder even when already on map** setting (without overwriting the clipboard).
+- **Test Multi Alert** button in Nexus Options to preview simultaneous event alerts.
+
+### Changed
+
+- Consolidated simultaneous 5-minute and 1-minute event alerts into a single compact top-center tray (`##meta_alert_tray`) instead of stacking separate floating boxes down the screen.
+- Capped the collapsed tray to 3 rows with an inline `+N more` / `Less` toggle, compact `WP` / `Done` / `X` row actions, and a single header `X` button to dismiss all alerts at once.
+
+### Fixed
+
+- Skipped automatic waypoint clipboard overwrite when multiple events alert in the same tick so simultaneous alerts do not race the clipboard; clicking an event row or `WP` button copies its waypoint on demand.
+
 ## [0.3.0] - 2026-12-02
 
 ### Added

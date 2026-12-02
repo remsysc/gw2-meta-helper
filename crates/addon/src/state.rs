@@ -129,6 +129,7 @@ pub struct AddonState {
     pub catalog_default_repeat: RepeatMode,
     pub custom_draft: CustomEventDraft,
     pub banners: Vec<ActiveBanner>,
+    pub alerts_expanded: bool,
     pub pending_clipboard: Option<String>,
     pub clipboard_feedback: Option<(String, Instant)>,
     pub current_map_id: Option<u32>,
@@ -164,6 +165,7 @@ impl AddonState {
             catalog_default_repeat: RepeatMode::Daily,
             custom_draft: CustomEventDraft::default(),
             banners: Vec::new(),
+            alerts_expanded: false,
             pending_clipboard: None,
             clipboard_feedback: None,
             current_map_id: None,
@@ -186,6 +188,9 @@ impl AddonState {
                     .retain(|b| b.is_test || b.on_target_map || b.map_id == 0 || b.map_id != map_id);
             }
         }
+        if self.banners.is_empty() {
+            self.alerts_expanded = false;
+        }
         let now_instant = Instant::now();
 
         if let Some(Ok(snapshot)) = self.api_sync.take_completed() {
@@ -198,6 +203,9 @@ impl AddonState {
             if !diff.completed.is_empty() {
                 self.banners
                     .retain(|b| b.is_test || !diff.completed.contains(&b.event_id));
+                if self.banners.is_empty() {
+                    self.alerts_expanded = false;
+                }
                 self.dirty = true;
             }
             if !diff.cleared.is_empty() {
@@ -247,10 +255,21 @@ impl AddonState {
             &self.builtin_catalog,
         );
 
+        let alert_batch_count = actions
+            .iter()
+            .filter(|a| matches!(a, AlertAction::ShowAlert { .. }))
+            .count();
+        let allow_batch_auto_copy = alert_batch_count == 1;
+
         for action in actions {
             match action {
                 AlertAction::CopyWaypoint { waypoint_code } => {
-                    self.queue_clipboard(waypoint_code);
+                    if allow_batch_auto_copy {
+                        self.queue_clipboard(waypoint_code);
+                        for banner in &mut self.banners {
+                            banner.copied_waypoint = false;
+                        }
+                    }
                 }
                 AlertAction::ShowAlert {
                     event_id,
@@ -265,6 +284,7 @@ impl AddonState {
                     on_target_map,
                     ..
                 } => {
+                    let effective_copied = allow_batch_auto_copy && copied_waypoint;
                     self.banners.retain(|b| b.event_id != event_id);
                     self.banners.push(ActiveBanner {
                         event_id,
@@ -275,7 +295,7 @@ impl AddonState {
                         occurrence_utc,
                         lead_time_minutes,
                         severity,
-                        copied_waypoint,
+                        copied_waypoint: effective_copied,
                         on_target_map,
                         created_at: now_instant,
                         is_test: false,
@@ -298,6 +318,21 @@ impl AddonState {
         }
         self.pending_clipboard = Some(code.clone());
         self.clipboard_feedback = Some((code, Instant::now()));
+    }
+
+    pub fn copy_banner_waypoint(&mut self, event_id: &str, waypoint_code: String) {
+        if waypoint_code.trim().is_empty() {
+            return;
+        }
+        self.queue_clipboard(waypoint_code);
+        for banner in &mut self.banners {
+            banner.copied_waypoint = banner.event_id == event_id;
+        }
+    }
+
+    pub fn dismiss_all_banners(&mut self) {
+        self.banners.clear();
+        self.alerts_expanded = false;
     }
 
     pub fn save_now(&mut self) {
@@ -499,6 +534,68 @@ impl AddonState {
             created_at: Instant::now(),
             is_test: true,
         });
+    }
+
+    pub fn trigger_test_multi_alert(&mut self) {
+        let now = unix_now_utc();
+        let created_at = Instant::now();
+        let occurrence_utc = now + 50;
+        let samples = [
+            (
+                "__test_multi_1__",
+                "Tequatl the Sunless",
+                "Sparkfly Fen",
+                53_u32,
+                "[&BNABAAA=]",
+            ),
+            (
+                "__test_multi_2__",
+                "Battle in Tarir (Octovine)",
+                "Auric Basin",
+                1043_u32,
+                "[&BAIIAAA=]",
+            ),
+            (
+                "__test_multi_3__",
+                "Dragonstorm",
+                "Eye of the North",
+                1370_u32,
+                "[&BAkMAAA=]",
+            ),
+            (
+                "__test_multi_4__",
+                "Convergence: Mount Balrior",
+                "Lowland Shore",
+                1550_u32,
+                "[&BK4OAAA=]",
+            ),
+            (
+                "__test_multi_5__",
+                "Fractal Incursions: Snowden Drifts",
+                "Snowden Drifts",
+                31_u32,
+                "[&BLQAAAA=]",
+            ),
+        ];
+
+        self.banners.retain(|b| !b.is_test);
+        for (event_id, event_name, zone, map_id, waypoint_code) in samples {
+            self.banners.push(ActiveBanner {
+                event_id: event_id.to_string(),
+                event_name: event_name.to_string(),
+                zone: zone.to_string(),
+                map_id,
+                waypoint_code: waypoint_code.to_string(),
+                occurrence_utc,
+                lead_time_minutes: 1,
+                severity: AlertSeverity::Urgent,
+                copied_waypoint: false,
+                on_target_map: false,
+                created_at,
+                is_test: true,
+            });
+        }
+        self.alerts_expanded = false;
     }
 }
 
