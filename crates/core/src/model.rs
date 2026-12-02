@@ -111,6 +111,10 @@ pub struct EventDefinition {
     pub schedule: EventSchedule,
     pub duration_minutes: u16,
     #[serde(default)]
+    pub api_worldboss_id: Option<String>,
+    #[serde(default)]
+    pub api_mapchest_id: Option<String>,
+    #[serde(default)]
     pub is_custom: bool,
 }
 
@@ -183,6 +187,10 @@ pub struct GlobalSettings {
     pub banner_auto_dismiss_seconds: u16,
     #[serde(default = "default_true")]
     pub show_completed_in_main: bool,
+    #[serde(default)]
+    pub gw2_api_key: String,
+    #[serde(default = "default_api_sync_interval")]
+    pub api_sync_interval_seconds: u16,
 }
 
 fn default_true() -> bool {
@@ -193,6 +201,10 @@ fn default_banner_dismiss() -> u16 {
     45
 }
 
+fn default_api_sync_interval() -> u16 {
+    300
+}
+
 impl Default for GlobalSettings {
     fn default() -> Self {
         Self {
@@ -201,6 +213,8 @@ impl Default for GlobalSettings {
             default_lead_times_minutes: default_lead_times(),
             banner_auto_dismiss_seconds: default_banner_dismiss(),
             show_completed_in_main: true,
+            gw2_api_key: String::new(),
+            api_sync_interval_seconds: default_api_sync_interval(),
         }
     }
 }

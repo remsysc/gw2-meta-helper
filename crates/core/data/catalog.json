@@ -13,7 +13,8 @@
       "offset_minutes": 0,
       "interval_minutes": 180
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "admiral_taidha_covington"
   },
   {
     "id": "core_wb_svanir_shaman_chief",
@@ -29,7 +30,8 @@
       "offset_minutes": 15,
       "interval_minutes": 120
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "svanir_shaman_chief"
   },
   {
     "id": "core_wb_megadestroyer",
@@ -45,7 +47,8 @@
       "offset_minutes": 30,
       "interval_minutes": 180
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "megadestroyer"
   },
   {
     "id": "core_wb_fire_elemental",
@@ -61,7 +64,8 @@
       "offset_minutes": 45,
       "interval_minutes": 120
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "fire_elemental"
   },
   {
     "id": "core_wb_the_shatterer",
@@ -77,7 +81,8 @@
       "offset_minutes": 60,
       "interval_minutes": 180
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "the_shatterer"
   },
   {
     "id": "core_wb_great_jungle_wurm",
@@ -93,7 +98,8 @@
       "offset_minutes": 75,
       "interval_minutes": 120
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "great_jungle_wurm"
   },
   {
     "id": "core_wb_modniir_ulgoth",
@@ -109,7 +115,8 @@
       "offset_minutes": 90,
       "interval_minutes": 180
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "modniir_ulgoth"
   },
   {
     "id": "core_wb_shadow_behemoth",
@@ -125,7 +132,8 @@
       "offset_minutes": 105,
       "interval_minutes": 120
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "shadow_behemoth"
   },
   {
     "id": "core_wb_claw_of_jormag",
@@ -141,7 +149,8 @@
       "offset_minutes": 150,
       "interval_minutes": 180
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "claw_of_jormag"
   },
   {
     "id": "core_wb_golem_mark_ii",
@@ -157,7 +166,8 @@
       "offset_minutes": 120,
       "interval_minutes": 180
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_worldboss_id": "inquest_golem_mark_ii"
   },
   {
     "id": "core_hwb_triple_trouble",
@@ -179,7 +189,8 @@
         1200
       ]
     },
-    "duration_minutes": 30
+    "duration_minutes": 30,
+    "api_worldboss_id": "triple_trouble_wurm"
   },
   {
     "id": "core_hwb_karka_queen",
@@ -201,7 +212,8 @@
         1380
       ]
     },
-    "duration_minutes": 30
+    "duration_minutes": 30,
+    "api_worldboss_id": "karka_queen"
   },
   {
     "id": "core_hwb_tequatl_the_sunless",
@@ -223,7 +235,8 @@
         1140
       ]
     },
-    "duration_minutes": 30
+    "duration_minutes": 30,
+    "api_worldboss_id": "tequatl_the_sunless"
   },
   {
     "id": "core_la_timberline_falls",
@@ -383,7 +396,8 @@
       "offset_minutes": 10,
       "interval_minutes": 120
     },
-    "duration_minutes": 20
+    "duration_minutes": 20,
+    "api_mapchest_id": "verdant_brink_heros_choice_chest"
   },
   {
     "id": "hot_ab_defending_tarir_pylons",
@@ -444,7 +458,8 @@
       "offset_minutes": 60,
       "interval_minutes": 120
     },
-    "duration_minutes": 20
+    "duration_minutes": 20,
+    "api_mapchest_id": "auric_basin_heros_choice_chest"
   },
   {
     "id": "hot_td_king_of_the_jungle_chak_gerent",
@@ -460,7 +475,8 @@
       "offset_minutes": 30,
       "interval_minutes": 120
     },
-    "duration_minutes": 20
+    "duration_minutes": 20,
+    "api_mapchest_id": "tangled_depths_heros_choice_chest"
   },
   {
     "id": "hot_ds_start_advancing_on_the_blighting_towers",
@@ -476,7 +492,8 @@
       "offset_minutes": 90,
       "interval_minutes": 120
     },
-    "duration_minutes": 120
+    "duration_minutes": 120,
+    "api_mapchest_id": "dragons_stand_heros_choice_chest"
   },
   {
     "id": "lws3_ld_saidra_s_haven",
@@ -569,7 +586,8 @@
       "offset_minutes": 21,
       "interval_minutes": 120
     },
-    "duration_minutes": 9
+    "duration_minutes": 9,
+    "api_mapchest_id": "crystal_oasis_heros_choice_chest"
   },
   {
     "id": "pof_dh_buried_treasure",
@@ -601,7 +619,8 @@
       "offset_minutes": 90,
       "interval_minutes": 120
     },
-    "duration_minutes": 25
+    "duration_minutes": 25,
+    "api_mapchest_id": "elon_riverlands_heros_choice_chest"
   },
   {
     "id": "pof_er_doppelganger",
@@ -630,7 +649,8 @@
         1435
       ]
     },
-    "duration_minutes": 15
+    "duration_minutes": 15,
+    "api_mapchest_id": "elon_riverlands_heros_choice_chest"
   },
   {
     "id": "pof_td_maws_of_torment",
@@ -646,7 +666,8 @@
       "offset_minutes": 60,
       "interval_minutes": 120
     },
-    "duration_minutes": 20
+    "duration_minutes": 20,
+    "api_mapchest_id": "the_desolation_heros_choice_chest"
   },
   {
     "id": "pof_td_junundu_rising",
@@ -662,7 +683,8 @@
       "offset_minutes": 30,
       "interval_minutes": 60
     },
-    "duration_minutes": 20
+    "duration_minutes": 20,
+    "api_mapchest_id": "the_desolation_heros_choice_chest"
   },
   {
     "id": "pof_dv_serpents_ire",
@@ -678,7 +700,8 @@
       "offset_minutes": 30,
       "interval_minutes": 120
     },
-    "duration_minutes": 30
+    "duration_minutes": 30,
+    "api_mapchest_id": "domain_of_vabbi_heros_choice_chest"
   },
   {
     "id": "pof_dv_forged_with_fire",
@@ -694,7 +717,8 @@
       "offset_minutes": 0,
       "interval_minutes": 60
     },
-    "duration_minutes": 30
+    "duration_minutes": 30,
+    "api_mapchest_id": "domain_of_vabbi_heros_choice_chest"
   },
   {
     "id": "lws4_di_palawadan",
@@ -880,7 +904,8 @@
       "offset_minutes": 65,
       "interval_minutes": 120
     },
-    "duration_minutes": 35
+    "duration_minutes": 35,
+    "api_worldboss_id": "drakkar"
   },
   {
     "id": "lws5_bm_defend_jora_s_keep",
@@ -944,7 +969,8 @@
       "offset_minutes": 90,
       "interval_minutes": 120
     },
-    "duration_minutes": 30
+    "duration_minutes": 30,
+    "api_mapchest_id": "seitung_province_heros_choice_chest"
   },
   {
     "id": "eod_nkc_kaineng_blackout",
@@ -960,7 +986,8 @@
       "offset_minutes": 0,
       "interval_minutes": 120
     },
-    "duration_minutes": 40
+    "duration_minutes": 40,
+    "api_mapchest_id": "new_kaineng_city_heros_choice_chest"
   },
   {
     "id": "eod_ew_gang_war",
@@ -976,7 +1003,8 @@
       "offset_minutes": 30,
       "interval_minutes": 120
     },
-    "duration_minutes": 35
+    "duration_minutes": 35,
+    "api_mapchest_id": "echovald_wilds_heros_choice_chest"
   },
   {
     "id": "eod_ew_aspenwood",
@@ -1100,7 +1128,8 @@
       "offset_minutes": 60,
       "interval_minutes": 120
     },
-    "duration_minutes": 60
+    "duration_minutes": 60,
+    "api_mapchest_id": "dragons_end_heros_choice_chest"
   },
   {
     "id": "soto_sa_unlocking_the_wizard_s_tower",
@@ -1116,7 +1145,8 @@
       "offset_minutes": 60,
       "interval_minutes": 120
     },
-    "duration_minutes": 25
+    "duration_minutes": 25,
+    "api_mapchest_id": "skywatch_archipelago_heros_choice_chest"
   },
   {
     "id": "soto_wt_target_practice",
@@ -1193,7 +1223,8 @@
       "offset_minutes": 0,
       "interval_minutes": 120
     },
-    "duration_minutes": 25
+    "duration_minutes": 25,
+    "api_mapchest_id": "amnytas_heros_choice_chest"
   },
   {
     "id": "jw_js_of_mists_and_monsters",
@@ -1209,7 +1240,8 @@
       "offset_minutes": 30,
       "interval_minutes": 120
     },
-    "duration_minutes": 25
+    "duration_minutes": 25,
+    "api_worldboss_id": "mists_and_monsters_titans"
   },
   {
     "id": "jw_bn_a_titanic_voyage",
@@ -1382,7 +1414,8 @@
       "offset_minutes": 0,
       "interval_minutes": 180
     },
-    "duration_minutes": 10
+    "duration_minutes": 10,
+    "api_mapchest_id": "convergence_heros_choice_chest"
   },
   {
     "id": "public_con_outer_nayos",
@@ -1398,7 +1431,8 @@
       "offset_minutes": 90,
       "interval_minutes": 180
     },
-    "duration_minutes": 10
+    "duration_minutes": 10,
+    "api_mapchest_id": "convergence_heros_choice_chest"
   },
   {
     "id": "public_con_nexus_of_eternity",

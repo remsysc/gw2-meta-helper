@@ -75,6 +75,7 @@ version = "0.3.0"
 dependencies = [
  "gw2-meta-helper-core",
  "nexus",
+ "serde_json",
  "windows",
 ]
 

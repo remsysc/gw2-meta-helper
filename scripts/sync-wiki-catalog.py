@@ -34,6 +34,46 @@ ZONE_ALIASES = {
     "convergence: nexus of eternity": "Wizard's Tower",
 }
 
+API_WORLDBOSS_MAP = {
+    "core_wb_admiral_taidha_covington": "admiral_taidha_covington",
+    "core_wb_claw_of_jormag": "claw_of_jormag",
+    "lws5_bm_drakkar_and_spirits_of_the_wild": "drakkar",
+    "core_wb_fire_elemental": "fire_elemental",
+    "core_wb_great_jungle_wurm": "great_jungle_wurm",
+    "core_wb_golem_mark_ii": "inquest_golem_mark_ii",
+    "core_hwb_karka_queen": "karka_queen",
+    "core_wb_megadestroyer": "megadestroyer",
+    "jw_js_of_mists_and_monsters": "mists_and_monsters_titans",
+    "core_wb_modniir_ulgoth": "modniir_ulgoth",
+    "core_wb_shadow_behemoth": "shadow_behemoth",
+    "core_wb_svanir_shaman_chief": "svanir_shaman_chief",
+    "core_hwb_tequatl_the_sunless": "tequatl_the_sunless",
+    "core_wb_the_shatterer": "the_shatterer",
+    "core_hwb_triple_trouble": "triple_trouble_wurm",
+}
+
+API_MAPCHEST_MAP = {
+    "hot_vb_night_bosses": "verdant_brink_heros_choice_chest",
+    "hot_ab_battle_in_tarir_octovine": "auric_basin_heros_choice_chest",
+    "hot_td_king_of_the_jungle_chak_gerent": "tangled_depths_heros_choice_chest",
+    "hot_ds_start_advancing_on_the_blighting_towers": "dragons_stand_heros_choice_chest",
+    "pof_co_pinata_reset": "crystal_oasis_heros_choice_chest",
+    "pof_er_doppelganger": "elon_riverlands_heros_choice_chest",
+    "pof_er_the_path_to_ascension_augury_rock": "elon_riverlands_heros_choice_chest",
+    "pof_td_maws_of_torment": "the_desolation_heros_choice_chest",
+    "pof_td_junundu_rising": "the_desolation_heros_choice_chest",
+    "pof_dv_serpents_ire": "domain_of_vabbi_heros_choice_chest",
+    "pof_dv_forged_with_fire": "domain_of_vabbi_heros_choice_chest",
+    "eod_sp_aetherblade_assault": "seitung_province_heros_choice_chest",
+    "eod_nkc_kaineng_blackout": "new_kaineng_city_heros_choice_chest",
+    "eod_ew_gang_war": "echovald_wilds_heros_choice_chest",
+    "eod_de_the_battle_for_the_jade_sea": "dragons_end_heros_choice_chest",
+    "soto_sa_unlocking_the_wizard_s_tower": "skywatch_archipelago_heros_choice_chest",
+    "soto_am_defense_of_amnytas": "amnytas_heros_choice_chest",
+    "public_con_outer_nayos": "convergence_heros_choice_chest",
+    "public_con_mount_balrior": "convergence_heros_choice_chest",
+}
+
 
 def fetch_json(url: str):
     req = urllib.request.Request(url, headers={"User-Agent": "gw2-meta-helper-sync/1.0"})
@@ -215,7 +255,7 @@ def main():
 
             event_kind = "world_boss" if bar_key in ("core-wb", "core-hwb") else "meta_event"
 
-            catalog.append({
+            entry = {
                 "id": event_id,
                 "name": display_name,
                 "zone": zone_name,
@@ -226,7 +266,12 @@ def main():
                 "waypoint_code": chatlink,
                 "schedule": infer_schedule(starts),
                 "duration_minutes": duration_minutes,
-            })
+            }
+            if event_id in API_WORLDBOSS_MAP:
+                entry["api_worldboss_id"] = API_WORLDBOSS_MAP[event_id]
+            if event_id in API_MAPCHEST_MAP:
+                entry["api_mapchest_id"] = API_MAPCHEST_MAP[event_id]
+            catalog.append(entry)
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)

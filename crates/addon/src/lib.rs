@@ -1,3 +1,4 @@
+mod api_client;
 mod clipboard;
 mod state;
 mod ui;
