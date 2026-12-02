@@ -6,12 +6,12 @@ Custom events lets a user define new repeating-cycle or fixed-UTC timers with a 
 
 - `custom-add-cycle` creates and watches a custom repeating-cycle event.
 - `custom-add-fixed` creates and watches a custom fixed-UTC-times event.
-- `custom-validation` rejects empty names, malformed waypoint links, zero durations, or out-of-range UTC times.
+- `custom-validation` rejects empty names, malformed waypoint links, zero durations, zero cycle intervals, empty fixed-UTC schedules, out-of-range UTC times, or duplicate event IDs.
 - `custom-persistence` preserves custom definitions in `state.json` across `status` and `tick` invocations.
 
 ## How to get to it (user POV)
 
-- Open `+ Add Event` -> `Custom Event`, fill the form (optionally clicking `Use Current Map`), and click `Save & Watch`.
+- Open `+ Add Event` -> `Custom Event`, fill the form (selecting `Event Type` and optionally clicking `Use Current Map (<map_id>)` when in a map), and click `Save & Watch`.
 - Drive `add-custom`, `status`, and `tick` via `verify-gw2-meta-helper.sh exec`.
 
 ## Driving it with verify-gw2-meta-helper
@@ -29,4 +29,4 @@ Preconditions:
 
 - `add-custom` also inserts a `WatchEntry` into `watchlist` automatically, matching the UI's `Save & Watch` button.
 - Removing a custom event from the watchlist via `unwatch` removes the `WatchEntry`, while keeping the `EventDefinition` inside `state.json`'s `custom_events` array.
-- The UI's `Use Current Map` button reads `MumbleLink` directly and cannot be exercised from the headless CLI.
+- The UI's `Use Current Map (<map_id>)` button reads `AddonState.current_map_id` (populated from `MumbleLink`; disabled as `(Join a map to auto-fill)` when off-map) and the UI lets you choose `Event Type` (`Meta Event` / `World Boss`), whereas the headless CLI `add-custom` defaults to `meta_event`.

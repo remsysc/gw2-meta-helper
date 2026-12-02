@@ -33,4 +33,5 @@ Preconditions:
 
 - `runtime.json` stores fired `(event_id, occurrence_utc, lead_time_minutes)` keys across CLI calls; deleting `runtime.json` resets deduplication.
 - `--map-id 0` is treated by the engine as "not in a map" (`None`) and does not suppress alerts.
-- Live floating ImGui rendering and actual OS clipboard writes are not tested by the Linux CLI driver and require in-game Raidcore Nexus verification.
+- In-game, arriving on the event's `map_id` also automatically dismisses any active non-test alert banner on the next frame, and waypoint copies execute both Win32 `CF_UNICODETEXT` and ImGui `ui.set_clipboard_text`.
+- Live floating ImGui rendering, arrival auto-dismissal, and actual OS clipboard writes are not tested by the Linux CLI driver and require in-game Raidcore Nexus verification.

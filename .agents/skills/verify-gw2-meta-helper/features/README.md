@@ -35,7 +35,8 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 
 ## Features
 
-- [Watchlist and catalog](./watchlist-and-catalog.md) covers searching the 20-event catalog, adding events with a repeat mode, reading countdown status, and removing watched events.
-- [Alerts and map suppression](./alerts-and-map-suppression.md) covers 5-minute warning and 1-minute urgent alerts, deduplication, waypoint auto-copy emission, and MumbleLink map suppression.
+- [Watchlist and catalog](./watchlist-and-catalog.md) covers searching the 78-event catalog, filtering by kind (`world_boss` or `meta_event`), adding events with a repeat mode, reading countdown status, and removing watched events.
+- [Timeline](./timeline.md) covers the GW2 Wiki-style horizontal timeline view, time-shifting, kind/search filtering, and verified-unreachable in-game prerequisites.
+- [Alerts and map suppression](./alerts-and-map-suppression.md) covers 5-minute warning and 1-minute urgent alerts, deduplication, waypoint auto-copy emission, MumbleLink map suppression, and arrival banner auto-dismissal.
 - [Daily and weekly resets](./daily-weekly-resets.md) covers manual `Done`, active-window on-map auto-complete, `00:00 UTC` daily reset, Monday `07:30 UTC` weekly reset, and `Always` repeat behavior.
 - [Custom events](./custom-events.md) covers adding cycle and fixed-UTC custom events, input validation errors, and persistence across reloads.
